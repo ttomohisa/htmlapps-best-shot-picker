@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Simplify the opening screen and phone picker; keep photo-library and file-browser selection available. Move version, license and UTC build time into Help, with a version and source link in the desktop footer. Show the comparison photos before optional face search and group review controls. Refresh the Japanese and English screenshots.
+
 ## 1.0.0 — 2026-10-18
 
 - Release the existing manual photo-review and original-byte ZIP workflow within the owner-approved, documented scope. No new runtime feature, model, dependency or CI workload.

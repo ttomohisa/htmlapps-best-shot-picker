@@ -14,7 +14,7 @@ Compare similar photos, choose your favorites, and save their untouched original
 
 No installation or account is required. After the initial HTML loads, photos are processed in your browser without being uploaded.
 
-[![Best Shot Picker showing comparison and selected photos](assets/screenshot.en.png)](https://ttomohisa.github.io/htmlapps-best-shot-picker/)
+[![Best Shot Picker showing comparison and selected photos](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-best-shot-picker/)
 
 ## Features
 
@@ -42,7 +42,7 @@ On Windows, download or clone this repository and run `build-standalone.bat`. It
 
 ## Usage
 
-1. **Add photos.** Choose files, drag them in, or select a folder where supported. Adding more preserves your choices.
+1. **Add photos.** Choose files, or drop photos on a computer. On a phone, use **Choose from files** if the photo picker cannot read an original. Folders are available in browsers that support them. Adding more preserves your choices.
 2. **Compare.** Open a photo or choose A and B. On a phone, switch with A / B. Use **Organize** to adjust groups.
 3. **Keep favorites.** Select as many as you want. Undo reverses the latest change. **Next unreviewed group** only moves; **Mark reviewed and next** records completion.
 4. **Save.** Review your choices, edit the ZIP name, and save. Open the downloaded ZIP before leaving the page.
