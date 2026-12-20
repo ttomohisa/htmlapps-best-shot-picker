@@ -292,7 +292,7 @@ async function benchmarkCase(browser, artifact, files, viewport) {
     assert.equal(await page.locator('.photo-analysis').filter({ hasText: 'Identical files' }).count(), 2);
     const groupsBefore = await page.locator('.group-chip').evaluateAll(nodes => nodes.map(node => node.dataset.groupId));
     assert.deepEqual(groupsBefore, ['g-p1', ...Array.from({ length: files.length - 2 }, (_, index) => `g-p${index + 3}`)], 'Every input must retain its expected exact-pair or singleton group');
-    const groupSizes = await page.locator('.group-chip').evaluateAll(nodes => nodes.map(node => Number(node.getAttribute('aria-label').match(/ · (\d+) photos · /)?.[1])));
+    const groupSizes = await page.locator('.group-chip').evaluateAll(nodes => nodes.map(node => Number((node.getAttribute('aria-label') || node.textContent).match(/ · (\d+) photos · /)?.[1])));
     assert.deepEqual(groupSizes, [2, ...Array(files.length - 2).fill(1)]);
     assert.equal(groupSizes.reduce((sum, size) => sum + size, 0), files.length);
 
