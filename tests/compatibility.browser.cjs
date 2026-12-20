@@ -1,3 +1,4 @@
+const {openDisclosure}=require('./open-disclosure.cjs');
 /*
  * Optional-browser-capability regression. Only generated, non-person PNGs enter
  * the app. Browser APIs are observed or made unavailable before navigation;
@@ -251,6 +252,7 @@ async function missingCapability(browser, target, missing) {
     assert.equal(await page.locator('.photo-card').count(), 3);
     assert.equal(await page.locator('.group-chip').count(), 3);
     await assertFallback(page, 'en');
+    await openDisclosure(page,'#similarityTools');
     // Physical pointer activation remains inert on genuinely disabled controls.
     for (const id of ['findSimilarButton', 'chooseSimilarityGroupsButton', 'findFacesButton']) {
       await page.locator('#' + id).scrollIntoViewIfNeeded();

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Keep Add photos as the primary action. Group folder import and the phone’s alternative file picker under Other ways to add photos. Keep analysis and optional similarity-search details folded so the contact sheet comes first, even for all-single sessions.
+
+- Simplify the opening screen and phone picker; keep photo-library and file-browser selection available. Move version, license and UTC build time into Help, with a version and source link in the desktop footer. Show the comparison photos before optional face search and group review controls. Refresh the Japanese and English screenshots.
+
 ## 1.0.0 — 2026-10-18
 
 - Release the existing manual photo-review and original-byte ZIP workflow within the owner-approved, documented scope. No new runtime feature, model, dependency or CI workload.

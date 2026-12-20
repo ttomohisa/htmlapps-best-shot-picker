@@ -7,9 +7,9 @@ const group=(id,reviewed=false,extra={})=>({id,ids:[id+'-photo'],manual:false,re
 function harness(groups,current=''){
  const state={groups,groupFilter:current,generation:3,groupingRevision:1,load:null,analysis:null,active:1,analysisMessage:'analysisDone'};
  const nodes=new Map(),calls={render:0,invalidate:0,stop:0};let toast;
- const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'4',append(){},focus(){calls.focus=id;}});return nodes.get(id);};
+ const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'4',append(){calls.toastHost=id;},scrollIntoView(){calls.scroll=id;},focus(){calls.focus=id;}});return nodes.get(id);};
  const context={state,Groups,$,translate:key=>key,setTextIfChanged:(node,text)=>{node.textContent=text;},render(){calls.render++;},invalidateSimilarity(){calls.invalidate++;},stopAnalysis(){calls.stop++;state.analysis=null;},showToast:(message,options)=>{toast=options;},revealToast(){},Date};
- const api=vm.runInNewContext(['nextUnreviewedGroup','renderReviewNavigation','goToNextUnreviewedGroup','reviewCurrentGroup'].map(extract).join('\n')+'\n({nextUnreviewedGroup,renderReviewNavigation,goToNextUnreviewedGroup,reviewCurrentGroup})',context);
+ const api=vm.runInNewContext(['nextUnreviewedGroup','renderReviewNavigation','showReviewPhotos','goToNextUnreviewedGroup','reviewCurrentGroup'].map(extract).join('\n')+'\n({nextUnreviewedGroup,renderReviewNavigation,goToNextUnreviewedGroup,reviewCurrentGroup})',context);
  return{...api,state,calls,$,undo:()=>toast.onAction()};
 }
 test('Next starts at the first unreviewed group and wraps, excluding the current group',()=>{
@@ -19,16 +19,16 @@ test('Next starts at the first unreviewed group and wraps, excluding the current
 });
 test('Next navigates only and never reviews, invalidates analysis or changes group membership',()=>{
  const groups=[group('a'),group('b')],h=harness(groups,'a'),before=JSON.stringify(groups);h.goToNextUnreviewedGroup();
- assert.equal(h.state.groupFilter,'b');assert.equal(JSON.stringify(h.state.groups),before);assert.equal(h.calls.invalidate,0);assert.equal(h.state.groupingRevision,1);assert.equal(h.$('#compareZoom').value,'fit');assert.equal(h.state.active,0);
+ assert.equal(h.state.groupFilter,'b');assert.equal(JSON.stringify(h.state.groups),before);assert.equal(h.calls.invalidate,0);assert.equal(h.state.groupingRevision,1);assert.equal(h.$('#compareZoom').value,'fit');assert.equal(h.state.active,0);assert.equal(h.calls.scroll,'#comparePhotoToastHost');
 });
 test('Explicit review advances without requiring Keep and Undo returns to the reviewed group',()=>{
  const groups=[group('a'),group('b')],h=harness(groups,'a');h.reviewCurrentGroup();
- assert.equal(h.state.groups[0].reviewed,true);assert.equal(h.state.groupFilter,'b');assert.equal(h.state.groupingRevision,2);assert.equal(h.calls.invalidate,1);assert.equal(h.calls.focus,'#selectA');
+ assert.equal(h.state.groups[0].reviewed,true);assert.equal(h.calls.toastHost,'#comparePhotoToastHost');assert.equal(h.state.groupFilter,'b');assert.equal(h.state.groupingRevision,2);assert.equal(h.calls.invalidate,1);assert.equal(h.calls.focus,'#selectA');
  h.undo();assert.equal(h.state.groups[0].reviewed,false);assert.equal(h.state.groupFilter,'a');assert.equal(h.state.groupingRevision,3);assert.equal(h.calls.focus,'#selectA');
 });
 test('Last group stays visible, repeated review is inert, and reviewing a pending group preserves existing manual protection',()=>{
  const h=harness([group('a',true),group('b',false,{pending:true})],'b');h.reviewCurrentGroup();const after=JSON.stringify(h.state.groups);h.reviewCurrentGroup();
- assert.equal(h.state.groupFilter,'b');assert.equal(h.state.groups[1].reviewed,true);assert.equal(h.state.groups[1].manual,true);assert.equal(h.state.groups[1].pending,false);assert.equal(JSON.stringify(h.state.groups),after);assert.equal(h.state.groupingRevision,2);
+ assert.equal(h.state.groupFilter,'b');assert.equal(h.state.groups[1].reviewed,true);assert.equal(h.calls.toastHost,'#compareReviewToastHost');assert.equal(h.state.groups[1].manual,true);assert.equal(h.state.groups[1].pending,false);assert.equal(JSON.stringify(h.state.groups),after);assert.equal(h.state.groupingRevision,2);
 });
 test('Import and analysis block both navigation actions; All photos cannot be marked reviewed',()=>{
  for(const busy of ['load','analysis']){const h=harness([group('a'),group('b')],'a');h.state[busy]={};h.goToNextUnreviewedGroup();h.reviewCurrentGroup();assert.equal(h.state.groupFilter,'a');assert.equal(h.calls.render,0);assert.equal(h.state.groups[0].reviewed,false);}
