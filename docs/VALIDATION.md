@@ -1,6 +1,10 @@
 # Validation records
 
-## Current release and evidence index — 2026-10-18
+## v1.1.0 verification scope
+
+The feature regressions cover linked pan and mobile A/B switching across image dimensions; pin, browse and promotion with unchanged Keep flags; explicit work-memo save, reload, matching, preview/cancel/apply, deletion and failure handling; and the separate mobile file picker after a primary picker yields no files. Each new browser script exercises both generated one-file editions. Release tests mock GitHub writes; live tag and asset publication are only checked after an approved merge. Physical Google Photos integration and large real-device sessions are not covered by automation.
+
+## v1.0.0 release and evidence index — 2026-10-18
 
 Candidate: **v1.0.0**, a release-only alignment of the existing product. The owner approved a limited release with explicit supported scope and unverified conditions; this changes the release contract, not the recorded results. See [APP_SPEC §27](../APP_SPEC.md) and [DEVELOPMENT_PLAN §19](../DEVELOPMENT_PLAN.md). No new runtime feature, model, dependency or standard CI workload is added.
 
@@ -14,7 +18,7 @@ The owner approved keeping the nine routine browser scripts independent of Londo
 
 On 2026-10-17 the owner reported Android batch 1/2 failing during preparation: 12 photos, estimated ZIP size 32,681,303 bytes. On 2026-10-18, after beta.2 exposed the diagnostic, the owner reported **ZIP_READ_FAILED / NotReadableError (photo 1/9)** and confirmed selection through Google Photos or a similar provider. The owner then confirmed that **device-saved photos worked on Android Chrome in both ordinary and independent smaller ZIP modes, and extracted photos opened**. Only OS/browser and the confirmed flow are recorded; no device model, version or private photograph is needed.
 
-This local-file control narrows the issue to access through the provider-selected original route; it does not establish the provider's internal cause, repair all cloud-backed File references, or validate every archive size/device. A thumbnail can survive while a later original read fails. Use device-saved files; for an existing failure keep that tab and its choices open and try local files in a separate tab. There is no session restore/rebind feature. [Chromium issue 40123366](https://issues.chromium.org/issues/40123366) and the [File API read-error rules](https://www.w3.org/TR/FileAPI/#errorsAndExceptions) describe possible read failures, not a conclusive diagnosis of this owner's case.
+This local-file control narrows the issue to access through the provider-selected original route; it does not establish the provider's internal cause, repair all cloud-backed File references, or validate every archive size/device. A thumbnail can survive while a later original read fails. Use device-saved files; for an existing failure keep that tab and its choices open and try local files in a separate tab. At v1.0.0 there was no session restore/rebind feature. The later opt-in work memo requires readable originals when it is saved and again when applied; it cannot repair an unreadable provider file. [Chromium issue 40123366](https://issues.chromium.org/issues/40123366) and the [File API read-error rules](https://www.w3.org/TR/FileAPI/#errorsAndExceptions) describe possible read failures, not a conclusive diagnosis of this owner's case.
 
 **Deferred / Not tested for this limited v1 release:** physical Windows and iPhone operation; Android/iPhone 100/500 photos and PC 1,000 photos; peak device memory and real-photo throughput; broad photo-grouping accuracy/preference agreement; exhaustive physical gestures and screen-reader coverage. Existing synthetic Linux-engine checks do not convert these conditions into Pass. No universal safe ZIP capacity is claimed.
 

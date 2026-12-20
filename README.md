@@ -16,7 +16,7 @@ No installation or account is required. After the initial HTML loads, photos are
 
 [![Best Shot Picker showing comparison and selected photos](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-best-shot-picker/)
 
-Mobile views: [Add photos](assets/screenshot-mobile-import.png) · [After import](assets/screenshot-mobile.png)
+Mobile views: [Add photos](assets/screenshot-mobile-import.png) · [After import](assets/screenshot-mobile.png) · [Compare](assets/screenshot-mobile-compare.png)
 
 ## Features
 
@@ -42,9 +42,11 @@ Mobile views: [Add photos](assets/screenshot-mobile-import.png) · [After import
 
 On Windows, download or clone this repository and run `build-standalone.bat`. It generates `dist/index.html`, the identical root copy, and `dist/index.self-extract.html`. The first build may download pinned dependencies. Node.js is not needed to build or use the app.
 
+[Release workflow](docs/RELEASING.md).
+
 ## Usage
 
-1. **Add photos.** Select photos, or drop them on a computer. If the phone picker cannot read an original, save it to your device and open **Other ways to add photos → Choose from files**. The same menu offers folder import where supported. Adding more preserves your choices.
+1. **Add photos.** Select photos, or drop them on a computer. If the phone picker cannot read an original, save it to your device and use **⋯** next to **Add photos**, then **Choose from files**. The same menu offers folder import where supported. Adding more preserves your choices.
 2. **Compare.** Open a photo or choose A and B. On a phone, switch with A / B. Use **Organize** to adjust groups.
 3. **Keep favorites.** Select as many as you want. Undo reverses the latest change. **Next unreviewed group** only moves; **Mark reviewed and next** records completion.
 4. **Save.** Review your choices, edit the ZIP name, and save. Open the downloaded ZIP before leaving the page.
@@ -56,6 +58,9 @@ For smaller downloads, choose **Smaller ZIPs**, a capacity, and review the plan.
 Optional JSON/CSV lists are separate files, not download receipts or session backups. Filenames can contain personal information. [File-list details](docs/SELECTION_LIST.md).
 
 ### Comparison aids and keyboard
+
+- **Link zoom position:** At 100%–400%, pan to the same relative area in both photos. The position carries across A/B on a phone. It does not align different compositions or link the independent face views.
+- **Pin A:** Keep A as the reference while Previous / Next (or ← / → outside the image) browse B only. Use **Make B the new A** to swap. Neither action changes Keep choices.
 
 On the Photos tab, open **Group details** to see group thumbnails and analysis, or **Find similar photos** for the optional search. Neither changes what you keep just by opening it.
 
@@ -80,7 +85,8 @@ The included GitHub Pages workflow rebuilds and publishes `main` automatically. 
 
 - Photos and models are processed locally. No image uploads, analytics, or remote AI calls; runtime connections are blocked by CSP.
 - ZIPs preserve original bytes, including **EXIF, GPS location, and other metadata**. Check them before sharing. Original files are never overwritten or deleted.
-- **Reloading, closing the page, or starting over clears photos and choices.** There is no session restore; save before leaving. Only language preference may be stored.
+- **A work memo is optional.** In **Save → Work memo**, record your choices before closing. At the same address in the same browser, add the original files again and apply the memo. Keep marks are added to uniquely matching files; Reviewed returns only for groups with exactly the same members. File order and names can change, but edited files and identical copies cannot be safely matched.
+- The memo holds matching keys and marks, not photos, filenames, paths or EXIF fields. Start over clears the screen, not the memo. Use **Delete memo** on a shared device. Browser data removal or private browsing may erase it. Nothing is saved automatically except the language preference.
 
 ## Limitations
 

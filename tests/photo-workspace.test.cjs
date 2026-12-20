@@ -4,6 +4,7 @@ test('photo picker stays primary; mobile recovery is a disclosure and uses an un
   assert.match(html,/<details id="pickerOptions"[^>]*>(?:(?!<\/details>)[\s\S])*id="fileFallbackButton"/);
   assert.match(html,/<input id="fileFallbackInput" type="file" multiple hidden>/);
   assert.match(html,/<button id="addButton" class="button primary"/);
+  assert.match(html,/<div class="picker-actions">\s*<button id="addButton"[\s\S]*?<\/button>\s*<details id="pickerOptions"[^>]*>\s*<summary[^>]*data-i18n-aria-label="otherImport"/,'more actions sits beside Add and retains a localized accessible name');
 });
 test('group details and optional similarity search do not stand between the filter and the pictures by default',()=>{
   const group=html.match(/<details id="groupBreakdown"[^>]*>([\s\S]*?)<\/details>/);

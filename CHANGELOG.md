@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- Keep Add photos as the primary action. Group folder import and the phone’s alternative file picker under Other ways to add photos. Keep analysis and optional similarity-search details folded so the contact sheet comes first, even for all-single sessions.
+- Link A/B zoom positions by relative area, also when switching A/B on a phone. Pin A while browsing B, or explicitly swap B into the reference slot. Neither action changes Keep.
+- Save an optional local work memo with Keep and group review marks. Reopen the originals to apply matching marks; the memo stores no photos or filenames and does not restore the entire session.
+
+- Keep Add photos as the primary action. The ⋯ beside it offers folder import and, on phones, a separate file picker even when the photo provider returns no files. Keep analysis and optional similarity-search details folded so the contact sheet comes first, even for all-single sessions.
 
 - Simplify the opening screen and phone picker; keep photo-library and file-browser selection available. Move version, license and UTC build time into Help, with a version and source link in the desktop footer. Show the comparison photos before optional face search and group review controls. Refresh the Japanese and English screenshots.
 

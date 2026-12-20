@@ -60,7 +60,7 @@ Before adding or upgrading a package:
 
 Only explicit JPEG/PNG/static WebP signatures are accepted. Header checks and browser decoding both gate a file before it enters the successful photo list. A 100-megapixel / 32,768-pixel-per-axis resource guard is checked wherever dimensions are available. This cannot guarantee immunity to all browser decoder failures.
 
-Original File objects remain immutable. ZIP export flattens and sanitizes names, normalizes Unicode, avoids case-insensitive collisions, checks ZIP32 limits, and copies original bytes without image rewriting. Export therefore preserves private EXIF/GPS metadata; the app warns users before sharing. No image, thumbnail, selection, or face data is persisted. Language preference is the only localStorage value.
+Original File objects remain immutable. ZIP export flattens and sanitizes names, normalizes Unicode, avoids case-insensitive collisions, checks ZIP32 limits, and copies original bytes without image rewriting. Export therefore preserves private EXIF/GPS metadata; the app warns users before sharing. Images, previews and face data are never persisted. Apart from language, storage is opt-in: Record current choices writes one origin-local work memo with complete-content identifiers, Keep flags and membership indexes of reviewed groups. No original bytes, filename, path, timestamp or decoded metadata is stored. Its identifiers can reveal the presence of a file to someone who has a matching original: a memo is not anonymous or encrypted. Delete it on shared devices. Reload and Start over do not write or erase it.
 
 ## Photo grouping boundary
 

@@ -1,4 +1,4 @@
-Best Shot Picker / ベストショット選び v1.0.0
+Best Shot Picker / ベストショット選び v1.1.0
 ===========================================
 
 写真を見比べて選び、元ファイルのままZIPで保存します。
@@ -8,8 +8,8 @@ Compare photos, choose your favorites, and save the untouched originals in a ZIP
 
 1. Webで開く / Open online:
    https://ttomohisa.github.io/htmlapps-best-shot-picker/
-   または、同梱の best-shot-picker.html をブラウザーで開きます。
-   Or open the included best-shot-picker.html in your browser.
+   または、同梱の index.html をブラウザーで開きます。
+   Or open the included index.html in your browser.
    通常版HTMLは単体でオフライン利用できます。
    The readable HTML works as a single file offline.
 2. JPEG・PNG・静止画WebPを追加し、比較して「残す」を選びます。
@@ -21,8 +21,8 @@ Compare photos, choose your favorites, and save the untouched originals in a ZIP
 Photos are not uploaded, and your original files are not changed.
 ZIPには位置情報などの元のメタデータも残ります。共有前に確認してください。
 ZIPs retain original metadata, including location. Check it before sharing.
-ページを閉じる・再読み込みすると写真と選択は消えます。作業の復元はできません。
-Closing or reloading clears photos and choices. Sessions cannot be restored.
+閉じる前に「保存」→「作業メモ」で選択を記録できます。再開は同じブラウザー・アドレスで原本を開き直し、「メモを反映」を押します。写真やファイル名は保存しません。
+Before closing, record choices in Save → Work memo. Reopen the originals at the same address in the same browser and apply the memo. No photos or filenames are saved.
 
 使い方・対応環境・制限: README.ja.md
 Usage, browsers, and limitations: README.md

@@ -33,6 +33,9 @@ on:
       - "scripts/build-self-extract.ps1"
       - "scripts/verify-self-extract.ps1"
       - ".github/workflows/build-standalone.yml"
+      - ".github/workflows/deploy-pages.yml"
+      - ".github/scripts/publish-release.cjs"
+      - "release-notes/**"
 
 permissions:
   contents: read
@@ -90,6 +93,17 @@ jobs:
           export PATH="$RUNNER_TEMP/bsp-bin:$PATH"
           pwsh -NoLogo -NoProfile -File scripts/check-powershell-syntax.ps1
           pwsh -NoLogo -NoProfile -File scripts/check-repository.ps1
+      - name: Check for versioned release notes
+        id: release-request
+        run: node .github/scripts/publish-release.cjs gate
+
+      - name: Check release packaging without publishing
+        if: steps.release-request.outputs.ready == 'true'
+        shell: bash
+        run: |
+          git rev-parse HEAD > dist/build-revision.txt
+          ARTIFACT_DIR=dist EXPECTED_SHA="$(git rev-parse HEAD)" node .github/scripts/publish-release.cjs verify
+
       - run: npm run test:browser
       - name: Record routine validation scope
         if: always()

@@ -27,6 +27,8 @@
   Object.assign(translations.ja,{selectionListTitle:'保存対象の一覧を保存',selectionListNote:'保存予定の一覧です。保存完了の証明ではありません。名前には個人情報が含まれる場合があります。一覧は別ファイルで保存し、ZIPには追加しません。',selectionListCurrent:'一覧をダウンロードした時点の「残す」の選択を使います。',selectionListBatch:'このZIP保存セットの開始時の選択を使います。あとから「残す」を変えても内容は変わりません。',selectionListNeedPlan:'先に小分けZIPの内容を確認するか、「1つのZIP」に切り替えてください。',selectionListName:'一覧のファイル名',selectionListJson:'JSON一覧をダウンロード',selectionListCsv:'CSV一覧をダウンロード',selectionListFormat:'JSONは元の名前を正確に保持します。表計算向けのCSVは名前に「file: 」を付け、制御文字を見える表記にします。',selectionListDone:'一覧のダウンロードを開始しました。ブラウザーの保存先をご確認ください。保存予定の一覧であり、保存済みの証明ではありません。',selectionListFailed:'一覧を作成できませんでした。写真と選択は変わりません。',selectionListLimit:'1つのZIPの上限を超えています。小分けZIPの内容を確認すると、その保存先を一覧にできます。'});
   Object.assign(translations.en,{"helpAidsTitle":"Comparison aids","helpSaveTitle":"Saving files","helpSelectionList":"Optional JSON/CSV lists are separate files, not save receipts or session backups. Filenames may contain personal information."});
   Object.assign(translations.ja,{"helpAidsTitle":"比較を助ける機能","helpSaveTitle":"保存するとき","helpSelectionList":"JSON/CSV一覧は別ファイルです。保存完了の証明や作業のバックアップではありません。名前の個人情報にもご注意ください。"});
+  Object.assign(translations.en,{helpComparePositions:'At 100–400%, link zoom position to compare the same area in both photos. Face views stay independent.',helpPinA:'Pin A to browse the other photos in B. Make B the new A swaps the two; neither photo is marked Keep.',linkComparePosition:'Link zoom position',pinCompareA:'Pin A',promoteCompareB:'Make B the new A',previousB:'Previous B',nextB:'Next B',pinLeftScope:'A was unpinned because it is not in this group.'});
+  Object.assign(translations.ja,{helpComparePositions:'100〜400%で「拡大位置を連動」をオンにすると、AとBの同じあたりを見比べられます。顔の拡大は写真ごとに操作できます。',helpPinA:'「Aを固定」をオンにすると、前後のボタンでBだけを切り替えます。「Bを新しいAに」で2枚を入れ替えても、「残す」の選択は変わりません。',linkComparePosition:'拡大位置を連動',pinCompareA:'Aを固定',promoteCompareB:'Bを新しいAに',previousB:'前のB候補',nextB:'次のB候補',pinLeftScope:'このグループに元のAがないため、固定を解除しました。'});
   const storageKeys = { language: 'best-shot-picker.language' };
   let language = readStorage(storageKeys.language) || detectLanguage();
       // Reusable Promise-based confirmation API. Canonical source: components/confirm-dialog.html.
@@ -145,14 +147,16 @@
   Object.assign(translations.ja,{nextUnreviewed:'次の未確認グループへ',reviewAndNext:'確認済みにして次へ',reviewLast:'確認済みにする',reviewProgress:'グループ確認済み',reviewComplete:'すべてのグループを確認済み',reviewStart:'「次の未確認グループへ」で1組ずつ確認を始められます。',reviewHint:'「残す」が0枚でも確認済みにできます。「次へ」だけでは確認済みにしません。',reviewChanged:'グループを確認済みにしました。',helpReview:"「次の未確認グループへ」は移動だけ。「確認済みにして次へ」は確認を記録し、「元に戻す」で取り消せます。"});
   Object.assign(translations.en,{groupThumbnailHint:'Each thumbnail represents a group, not a Keep choice.',helpGroupThumbnails:'Group thumbnails help you recognize each scene. They show the current technical candidate when available, otherwise the first available photo in that group. A representative is not automatically kept. Choosing the group filters Photos and Compare without changing Keep choices.'});
   Object.assign(translations.ja,{groupThumbnailHint:'各組の代表画像です。「残す」の選択とは別です。',helpGroupThumbnails:'グループの代表画像で場面を見分けられます。現在の技術候補があればその写真、なければ組の先頭の利用可能な写真を表示します。代表画像を自動で「残す」にはしません。グループを選ぶと写真一覧と比較が絞り込まれますが、「残す」の選択は変わりません。'});
-  Object.assign(translations.en,{lead:'Compare photos and save your picks as originals.',otherImport:'Other ways to add photos',fallbackHint:'Photo picker not working?',helpPicker:'On a phone, open Other ways to add photos → Choose from files to pick a locally saved copy.',groupDetails:'Group details',groupView:'Show',analysisDone:'Analysis finished.',similarityTitle:'Find similar photos',similarityNote:'Experimental. Check the photos before applying a group; Keep choices stay unchanged.'});
-  Object.assign(translations.ja,{lead:'写真を見比べて、選んだ原本をZIPで保存。',otherImport:'ほかの追加方法',fallbackHint:'写真を読み込めないときは',helpPicker:'スマホでGoogle フォトなどから開けないときは、端末に保存して「ほかの追加方法」→「ファイルから選択」で開いてください。',groupDetails:'グループの内訳',groupView:'表示',analysisDone:'解析完了',similarityTitle:'似た写真を探す',similarityNote:'試験的な検索です。グループにまとめる前に写真を確認してください。「残す」の選択は変わりません。'});
+  Object.assign(translations.en,{lead:'Compare photos and save your picks as originals.',otherImport:'Other ways to add photos',helpPicker:'On a phone, use the ⋯ next to Add photos, then Choose from files to pick a locally saved copy.',groupDetails:'Group details',groupView:'Show',analysisDone:'Analysis finished.',similarityTitle:'Find similar photos',similarityNote:'Experimental. Check the photos before applying a group; Keep choices stay unchanged.'});
+  Object.assign(translations.ja,{lead:'写真を見比べて、選んだ原本をZIPで保存。',otherImport:'ほかの追加方法',helpPicker:'スマホでGoogle フォトなどから開けないときは、端末に保存して「写真を追加」の横の「⋯」から「ファイルから選択」で開いてください。',groupDetails:'グループの内訳',groupView:'表示',analysisDone:'解析完了',similarityTitle:'似た写真を探す',similarityNote:'試験的な検索です。グループにまとめる前に写真を確認してください。「残す」の選択は変わりません。'});
+  // The pin owns a photo ID, never an index into a changing group. Neither view setting changes the photo records.
+  const compareView={pinned:null,pinNotice:null,linked:false,center:[.5,.5],offsets:[null,null]};
   const state = { selectionListUrls:new Set(), selectionListDownloading:false, selectionListStatus:'', ordinaryDownloadPending:false, zipBatches:null, zipPlanning:false, zipPlanError:null, modelLicenses:{phase:'idle',text:''}, faceJob:null, faceRevision:0, facePair:[null,null], faceResults:new Map(), faceSelected:[null,null], faceWhole:[false,false], faceMessage:'', similarity:null, similarityScope:null, similarityScopeDraft:null, similarityProposals:[], similarityMessage:'', qualityResults: new Map(), groups: [], groupFilter: '', analysis: null, inputRevision: 0, groupingRevision: 0, analysisMessage: '', photos: [], failures: [], queue: [], generation: 0, nextId: 1, load: null, exporting: null, pair: [null,null], active: 0, previewId: null, previewIds: [], fullUrls: new Map(), downloadUrls: new Set() };
   const outputFilename = $('#outputFilename');
   const defaultZipName = () => `best-shot-picker-${new Date().toLocaleDateString('sv-SE').replaceAll('-','')}`;
   outputFilename.value = defaultZipName();
   $('#selectionListName').value=defaultZipName();
-  const mobile = window.AppMobileBottomBar.mount($('#appMobileBottomBar'), { initialPage: 'photos', pageTopOffset: 76, onPageChange:syncZoomKeyboard });
+  const mobile = window.AppMobileBottomBar.mount($('#appMobileBottomBar'), { initialPage: 'photos', pageTopOffset: 76, onPageChange:()=>{syncZoomKeyboard();syncComparePosition();} });
   const ready = () => state.photos;
   const kept = () => ready().filter(photo => photo.kept);
   // Session-owned indexes avoid a linear photo search inside every group/card row.
@@ -243,25 +247,90 @@
     });
   }
   function zoomImage(img, viewport, photo, value) { viewport.classList.toggle('zoomed',value!=='fit');img.style.width=value==='fit'?'':`${photo.width*Number(value)}px`;img.style.height=value==='fit'?'':`${photo.height*Number(value)}px`;syncZoomKeyboard(); }
+  // Ordinary zoom draws browser-oriented image pixels directly from the viewport's origin.
+  // Map the visible center, not a percentage of the scroll bar (different crops and aspect ratios).
+  function readCompareAxis(offset,viewport,image) {
+    return image<=viewport ? 0.5 : Math.max(0,Math.min(1,(offset+viewport/2)/image));
+  }
+  function writeCompareAxis(center,viewport,image) {
+    return Math.max(0,Math.min(image-viewport,center*image-viewport/2));
+  }
+  function canLinkCompare(){
+    return compareView.linked && $('#compareZoom').value!=='fit' && state.pair[0] && state.pair[1] &&
+      state.pair[0]!==state.pair[1] && !state.faceSelected.some(n=>n!==null) && !state.faceWhole.some(Boolean);
+  }
+  function applyCompareCenter(index){
+    const slot=index?'B':'A',v=$('#viewport'+slot),img=$('#image'+slot);
+    if(!v.clientWidth||!v.clientHeight||!img.clientWidth||!img.clientHeight)return;
+    const left=writeCompareAxis(compareView.center[0],v.clientWidth,img.clientWidth);
+    const top=writeCompareAxis(compareView.center[1],v.clientHeight,img.clientHeight);
+    if(Math.abs(v.scrollLeft-left)>.5||Math.abs(v.scrollTop-top)>.5)v.scrollTo(left,top);
+    // Native scroll events arrive later. Remember the actual (rounded/clamped) position,
+    // so a receiving pane cannot echo its edge clamp back into the shared center.
+    compareView.offsets[index]=[v.scrollLeft,v.scrollTop];
+  }
+  function trackCompareScroll(index,initialize=false){
+    if(!canLinkCompare())return;
+    const slot=index?'B':'A',v=$('#viewport'+slot),img=$('#image'+slot),last=compareView.offsets[index];
+    if(!v.clientWidth||!v.clientHeight||!img.clientWidth||!img.clientHeight)return;
+    const pos=[v.scrollLeft,v.scrollTop];
+    if(!initialize&&last&&pos[0]===last[0]&&pos[1]===last[1])return;
+    if(initialize||(!last||pos[0]!==last[0])&&img.clientWidth>v.clientWidth)
+      compareView.center[0]=readCompareAxis(pos[0],v.clientWidth,img.clientWidth);
+    if(initialize||(!last||pos[1]!==last[1])&&img.clientHeight>v.clientHeight)
+      compareView.center[1]=readCompareAxis(pos[1],v.clientHeight,img.clientHeight);
+    compareView.offsets[index]=pos;applyCompareCenter(1-index);
+  }
+  function syncComparePosition(){
+    if($('#compareZoom').value==='fit')compareView.center=[.5,.5];
+    if(!canLinkCompare())return;
+    applyCompareCenter(0);applyCompareCenter(1);
+  }
+  function nextCompareId(ids,current,delta,pinned) {
+    const choices=pinned?ids.filter(id=>id!==pinned):ids;
+    const at=choices.indexOf(current);
+    return at<0||choices.length<2?null:choices[(at+delta+choices.length)%choices.length];
+  }
   function renderCompare() {
     renderReviewNavigation();
     const candidates=comparisonPhotos();$('#compareGroupLabel').textContent=state.groupFilter?groupLabel(state.groups.find(g=>g.id===state.groupFilter)):translate('allPhotos');
     $('#compareEmpty').hidden=candidates.length>0;$('#compareWorkspace').hidden=!candidates.length;
-    if(!candidates.length){state.pair=[null,null];syncFacePair();renderFaces();releaseUnusedFullUrls();return;}
-    if(!candidates.some(p=>p.id===state.pair[0]))state.pair[0]=candidates[0].id;
-    if(!candidates.some(p=>p.id===state.pair[1]))state.pair[1]=candidates[1]?.id||null;
+    const ids=candidates.map(p=>p.id),hadA=ids.includes(state.pair[0]);
+    if(compareView.pinNotice!==state.groupFilter)compareView.pinNotice=null;
+    if(compareView.pinned&&(!ids.includes(compareView.pinned)||state.pair[0]!==compareView.pinned)){
+      compareView.pinNotice=ids.includes(compareView.pinned)?null:state.groupFilter;compareView.pinned=null;
+    }
+    if(!candidates.length){
+      state.pair=[null,null];compareView.pinNotice=null;compareView.linked=false;compareView.center=[.5,.5];compareView.offsets=[null,null];
+      $('#compareZoom').value='fit';syncFacePair();renderFaces();releaseUnusedFullUrls();return;
+    }
+    if(!hadA)state.pair[0]=ids[0];
+    if(!ids.includes(state.pair[1])||((!hadA||compareView.pinned)&&state.pair[1]===state.pair[0]))
+      state.pair[1]=ids.find(id=>id!==state.pair[0])||null;
+    const distinct=!!state.pair[1]&&state.pair[0]!==state.pair[1];
+    const pin=$('#pinCompareA'),link=$('#linkComparePosition'),promote=$('#promoteCompareB');
+    pin.checked=!!compareView.pinned;pin.disabled=!compareView.pinned&&!distinct;
+    link.checked=compareView.linked;link.disabled=!distinct;
+    promote.hidden=!compareView.pinned;promote.disabled=!distinct;
+    $('#comparePinNotice').hidden=compareView.pinNotice===null;
+    setTextIfChanged($('#comparePinNotice'),compareView.pinNotice!==null?translate('pinLeftScope'):'');
     if(!state.pair[state.active])state.active=0;
     syncFacePair();
     ['A','B'].forEach((slot,index)=>{
-      const photo=byId(state.pair[index]);const select=$(`#select${slot}`);const previous=select.value;
-      setOptions(select,candidates.map(item=>[item.id,item.name]),photo?.id||'');
-      select.value=photo?.id||'';select.disabled=!photo;
+      const photo=byId(state.pair[index]);const select=$(`#select${slot}`);
+      const options=index===1&&compareView.pinned?candidates.filter(item=>item.id!==compareView.pinned):candidates;
+      setOptions(select,options.map(item=>[item.id,item.name]),photo?.id||'');
+      select.value=photo?.id||'';select.disabled=!photo||(index===0&&!!compareView.pinned);
       const img=$(`#image${slot}`);if(photo){const url=getFullUrl(photo);if(img.src!==url){img.src=url;$('#viewport'+slot).scrollTo(0,0);}img.alt=photo.name;renderComparisonImage(img,$('#viewport'+slot),photo,index);}else{img.removeAttribute('src');img.alt='';}
       $(`#dimensions${slot}`).textContent=photo?`${photo.width} × ${photo.height}`:'';renderPhotoQuality($(`#quality${slot}`),photo,true);
       const button=$(`#keep${slot}`);button.disabled=!photo;button.textContent=translate(photo?.kept?'kept':'keep');button.setAttribute('aria-pressed',String(!!photo?.kept));
       $(`#slot${slot}`).disabled=!photo;$(`#slot${slot}`).classList.toggle('active',state.active===index);$(`#slot${slot}`).setAttribute('aria-pressed',String(state.active===index));document.querySelector(`[data-slot="${index}"]`).classList.toggle('is-active',state.active===index);
     });
-    $('#previousButton').disabled=candidates.length<2;$('#nextButton').disabled=candidates.length<2;
+    const canBrowse=!!nextCompareId(ids,state.pair[compareView.pinned?1:state.active],1,compareView.pinned);
+    $('#previousButton').disabled=!canBrowse;$('#nextButton').disabled=!canBrowse;
+    setTextIfChanged($('#previousButton'),translate(compareView.pinned?'previousB':'previous'));
+    setTextIfChanged($('#nextButton'),translate(compareView.pinned?'nextB':'next'));
+    syncComparePosition();
     renderFaces();releaseUnusedFullUrls();
   }
   // Face positions are temporary, pair-scoped display hints. They never enter photo,
@@ -404,10 +473,10 @@
     $(`#image${slot}`).addEventListener('load',()=>scheduleFaceView(index));
   });
   if(typeof ResizeObserver==='function'){
-    const observer=new ResizeObserver(()=>{scheduleFaceView(0);scheduleFaceView(1);syncZoomKeyboard();});
+    const observer=new ResizeObserver(()=>{scheduleFaceView(0);scheduleFaceView(1);syncComparePosition();syncZoomKeyboard();});
     document.querySelectorAll('.image-viewport, .image-viewport img').forEach(node=>observer.observe(node));
   }
-  window.addEventListener('resize',()=>{scheduleFaceView(0);scheduleFaceView(1);syncZoomKeyboard();});
+  window.addEventListener('resize',()=>{scheduleFaceView(0);scheduleFaceView(1);syncComparePosition();syncZoomKeyboard();});
   document.querySelectorAll('.image-viewport img').forEach(img=>img.addEventListener('load',syncZoomKeyboard));
   window.addEventListener('pagehide',()=>invalidateFaces());
   window.addEventListener('pageshow',event=>{if(event.persisted)renderCompare();});
@@ -488,7 +557,7 @@
     if(state.load||$('#groupDialog').open||!ready().length)return;invalidateFaces();invalidateSimilarity();stopAnalysis();const job={controller:new AbortController(),generation:state.generation,input:state.inputRevision,groups:state.groupingRevision};state.analysis=job;state.analysisMessage='';$('#analysisProgress').hidden=false;
     const current=()=>state.analysis===job&&job.generation===state.generation&&job.input===state.inputRevision&&job.groups===state.groupingRevision&&!job.controller.signal.aborted;
     const progress=(key,done,total)=>{if(!current())return;$('#analysisStatus').textContent=`${translate(key)} ${done} / ${total}`;$('#analysisMeter').max=Math.max(1,total);$('#analysisMeter').value=done;};
-    renderGroups();renderSimilarity();renderCompare();try{
+    renderWorkMemo();renderGroups();renderSimilarity();renderCompare();try{
       const originals=ready().map(p=>({id:p.id,file:p.file,size:p.size}));
       const exact=await Core.findExactDuplicates(originals,{signal:job.controller.signal,onProgress:p=>progress(p.phase==='comparing'?'comparing':'hashing',p.completedFiles,p.totalFiles)});if(!current())return;
       const duplicateIds=new Map();exact.sets.forEach(ids=>ids.forEach(id=>duplicateIds.set(id,`duplicate-${ids[0]}`)));
@@ -526,7 +595,7 @@
     setTextIfChanged($('#reviewAndNextButton'),translate(next?'reviewAndNext':'reviewLast'));
   }
   function showReviewPhotos() {
-    $('#selectA').focus({preventScroll:true});
+    $($('#selectA').disabled?'#slotA':'#selectA').focus({preventScroll:true});
     $('#comparePhotoToastHost').scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
   }
   function goToNextUnreviewedGroup() {
@@ -544,7 +613,7 @@
     state.active=0;$('#compareZoom').value='fit';render();
     const advanced=state.groupFilter!==sourceId;
     $(advanced?'#comparePhotoToastHost':'#compareReviewToastHost').append($('#appToast'));
-    const restore=()=>$('#selectA').focus({preventScroll:true});
+    const restore=()=>$($('#selectA').disabled?'#slotA':'#selectA').focus({preventScroll:true});
     showToast(translate('reviewChanged'),{messageKey:'reviewChanged',actionLabel:translate('undo'),duration:7000,onRestoreFocus:restore,onAction:()=>{
       if(state.generation!==generation)return;
       invalidateSimilarity();stopAnalysis();state.groupingRevision++;state.groups=Groups.undoEdit(state.groups,result.patch);
@@ -720,9 +789,155 @@
   $('#modelLicenses').addEventListener('toggle',()=>{if($('#modelLicenses').open)void loadModelLicenses();});
   $('#retryModelLicensesButton').addEventListener('click',()=>{$('#modelLicenses summary').focus({preventScroll:true});void loadModelLicenses();});
 
+  Object.assign(translations.ja,{
+    memoResetKeeps:'保存済みの作業メモは残ります。今の印は自動で記録されません。', memoTitle:'作業メモ', memoSave:'今の選択を記録', memoRestore:'メモを反映', memoDelete:'メモを削除',
+    memoNote:'このブラウザーに1件だけ記録できます。写真やファイル名は保存しません。再開するときは、元の写真をもう一度追加してください。',
+    memoAvailable:'保存した作業メモを開く', memoExists:'メモがあります。元の写真を追加してから反映できます。',
+    memoChecking:'元の写真を照合中', memoEmpty:'まだメモはありません。', memoInvalid:'このメモは読み込めません。選択は変更していません。',
+    memoReplace:'前の作業メモを置き換えますか？', memoReplaceNote:'このブラウザーにある前のメモは戻せません。',
+    memoSkip:'同じ内容の写真は区別できないため、重複分と、それを含むグループの印は復元できません。',
+    memoNoUnique:'すべて同じ内容のコピーと重複しているため、印を復元できません。メモは変更していません。',
+    memoUseTitle:'一致した印を追加しますか？', memoUseNote:'今の「残す」と「確認済み」は外しません。グループの構成や作成済みのZIP保存セットも変わりません。',
+    memoRemoveTitle:'保存した作業メモを削除しますか？', memoRemoveNote:'メモは元に戻せません。この画面の写真や選択はそのままです。',
+    memoDeleted:'メモを削除しました。', memoSaved:'メモに記録しました。', memoApplied:'一致した印を反映しました。',
+    memoNoMarks:'追加できる印はありません。', memoChanged:'照合中に写真・選択・メモが変わりました。変更は加えていません。もう一度お試しください。',
+    memoDenied:'このブラウザーではメモを保存・読み取りできません。空き容量やサイトの保存設定を確認してください。',
+    memoReadError:'原本を読み取れませんでした。メモと選択は変更していません。端末にある元の写真でお試しください。',
+    memoNoCrypto:'この環境では元の写真を照合できません。対応ブラウザーで、同じファイルまたはHTTPSの同じアドレスを開いてください。',
+    memoLimit:'作業メモは写真10,000枚までです。', memoCancelled:'取り消しました。メモと選択は変更していません。',
+    helpSession:'写真と選択は、再読み込み・終了・「最初から」で画面から消えます。「保存」→「作業メモ」で事前に記録した場合だけ、同じブラウザー・アドレスで原本を追加し直して印を戻せます。「最初から」ではメモは消えません。',
+    helpWorkMemo:'メモは自動保存されません。内容が一意に一致する写真の「残す」と、メンバー全員が一致するグループの「確認済み」だけを追加します。編集した写真・同じ内容のコピーは復元できません。画像・名前・グループ分け自体は保存しません。共有端末では終了後に「メモを削除」を。'
+  });
+  Object.assign(translations.en,{
+    memoResetKeeps:'The saved work memo stays. Current changes are not recorded automatically.', memoTitle:'Work memo', memoSave:'Record current choices', memoRestore:'Apply memo', memoDelete:'Delete memo',
+    memoNote:'Keep one memo in this browser. It contains no photos or filenames. To resume, add the original files again.',
+    memoAvailable:'Open saved work memo', memoExists:'A memo is saved. Add the original photos again before applying it.',
+    memoChecking:'Matching original photos', memoEmpty:'No memo saved yet.', memoInvalid:'This memo cannot be read. Your choices have not changed.',
+    memoReplace:'Replace the saved work memo?', memoReplaceNote:'The previous memo in this browser cannot be recovered.',
+    memoSkip:'Copies with identical contents cannot be told apart. Their marks and reviews of groups containing them cannot be restored.',
+    memoNoUnique:'Every photo has an identical copy. No marks could be restored, so the memo was not changed.',
+    memoUseTitle:'Add the matching marks?', memoUseNote:'Existing Keep and Reviewed marks stay in place. This does not regroup photos or change an existing ZIP batch plan.',
+    memoRemoveTitle:'Delete the saved work memo?', memoRemoveNote:'The memo cannot be recovered. Photos and choices on this page stay as they are.',
+    memoDeleted:'Memo deleted.', memoSaved:'Memo saved.', memoApplied:'Matching marks applied.', memoNoMarks:'No new marks to add.',
+    memoChanged:'Photos, choices or the memo changed during matching. Nothing was applied or saved. Try again.',
+    memoDenied:'Cannot access or save the memo. Check the available space and browser storage settings.',
+    memoReadError:'An original file could not be read. The memo and your choices are unchanged. Try the files saved on your device.',
+    memoNoCrypto:'File matching is unavailable here. Use a supported browser and open this file or the same HTTPS address.',
+    memoLimit:'Work memos support up to 10,000 photos.', memoCancelled:'Cancelled. The memo and choices are unchanged.',
+    helpSession:'Reload, close, or Start over clears photos and choices from the page. Only a work memo recorded beforehand in Save can restore marks after you reopen the same originals at the same address in the same browser. Start over leaves the memo in place.',
+    helpWorkMemo:'Memos are never saved automatically. They add Keep marks for unique content matches and Reviewed marks for groups with exactly the same members. Edited files and identical copies cannot be matched. No photos, names or group layout are saved. Delete the memo when finished on a shared device.'
+  });
+  const memoStorageKey='best-shot-picker.work-memo.v1';
+  let memoRaw=null,memoStorageOK=true,memoJob=null,memoMessage='',memoReport=null,memoDone=0;
+  function readMemoStorage(){try{memoRaw=localStorage.getItem(memoStorageKey);memoStorageOK=true;}catch{memoRaw=null;memoStorageOK=false;}}
+  readMemoStorage();
+  function memoSummary(r){
+    if(!r)return '';
+    if(r.saved)return language==='ja'
+      ? `対象 ${r.total}枚（「残す」${r.kept}枚）・確認済み ${r.reviewed}組。重複で照合できない写真：${r.ambiguous}枚。`
+      : `${r.total} photos (${r.kept} kept), ${r.reviewed} reviewed groups. Photos excluded from matching as identical copies: ${r.ambiguous}.`;
+    return language==='ja'
+      ? `メモとの一致 ${r.matched}枚／見つからない ${r.missing}枚／重複で判別不可 ${r.ambiguous}枚。メモにない写真 ${r.extra}枚。反映対象：「残す」${r.keepIds.length}枚、確認済み ${r.reviewIds.length}組（一致しない組 ${r.skippedGroups}）。`
+      : `Memo photos: ${r.matched} matched, ${r.missing} missing, ${r.ambiguous} ambiguous. New photos: ${r.extra}. Matching marks: ${r.keepIds.length} Keep, ${r.reviewIds.length} Reviewed groups (${r.skippedGroups} groups skipped).`;
+  }
+  function renderWorkMemo(){
+    const saved=memoRaw!==null,busy=!!memoJob,blocked=busy||!!state.load||!!state.analysis||!ready().length||!memoStorageOK;
+    $('#saveMemoButton').disabled=blocked;$('#restoreMemoButton').disabled=blocked||!saved;
+    $('#deleteMemoButton').disabled=busy||!saved;$('#cancelMemoButton').hidden=!busy;
+    $('#memoAvailable').hidden=!saved;
+    const status=!memoStorageOK?'memoDenied':busy?'memoChecking':memoMessage||(saved?'memoExists':'memoEmpty');
+    setTextIfChanged($('#memoStatus'),translate(status)+(busy?` ${memoDone} / ${memoJob.total}`:memoReport?' '+memoSummary(memoReport):''));
+  }
+  $('#memoAvailable').addEventListener('click',()=>{
+    mobile.showPage('save',{scroll:false});$('#workMemo').open=true;const heading=$('#workMemo > summary');
+    heading.scrollIntoView({block:'center'});heading.focus({preventScroll:true});
+  });
+  window.addEventListener('storage',event=>{
+    if(event.key!==memoStorageKey&&event.key!==null)return;
+    readMemoStorage();memoMessage='';memoReport=null;renderWorkMemo();
+  });
+  $('#workMemo').addEventListener('toggle',()=>{if($('#workMemo').open&&!memoJob){readMemoStorage();renderWorkMemo();}});
+  window.addEventListener('pagehide',()=>memoJob?.controller.abort());
+  $('#cancelMemoButton').addEventListener('click',()=>memoJob?.controller.abort());
+  const memoAsk=(title,message,button,danger=false)=>AppConfirm.ask({title:translate(title),message,confirmLabel:translate(button),cancelLabel:translate('cancel'),tone:danger?'danger':'default'});
+  async function handleWorkMemo(action) {
+    if(memoJob || ((state.load||state.analysis||!ready().length)&&action!=='delete'))return;
+    readMemoStorage();memoMessage='';memoReport=null;
+    if(!memoStorageOK){renderWorkMemo();return;}
+    const raw=memoRaw;
+    if(action!=='save' && raw===null){renderWorkMemo();return;}
+    if(action!=='delete' && (!globalThis.crypto?.subtle || ready().length>10000)){
+      memoMessage=ready().length>10000?'memoLimit':'memoNoCrypto';renderWorkMemo();return;
+    }
+    const photos=ready().map(p=>({id:p.id,file:p.file,kept:p.kept})),groups=state.groups;
+    const input=state.inputRevision,generation=state.generation,revision=state.groupingRevision;
+    const job={controller:new AbortController(),total:photos.length};memoJob=job;memoDone=0;
+    const check=()=>{
+      if(job.controller.signal.aborted)throw new Error('memoCancelled');
+      if(generation!==state.generation || (action!=='delete' && (state.inputRevision!==input || state.groupingRevision!==revision ||
+        groups!==state.groups || state.load || state.analysis)))throw new Error('memoChanged');
+    };
+    const checkChoices=()=>{check();if(action!=='delete'&&photos.some(p=>byId(p.id)?.kept!==p.kept))throw new Error('memoChanged');};
+    const checkStored=()=>{let value;try{value=localStorage.getItem(memoStorageKey);}catch{throw new Error('memoDenied');}
+      if(value!==raw){memoRaw=value;throw new Error('memoChanged');}};
+    renderWorkMemo();
+    try {
+      if(action==='delete'){
+        if(!await memoAsk('memoRemoveTitle',translate('memoRemoveNote'),'memoDelete',true))return;
+        check();checkStored();
+        try{localStorage.removeItem(memoStorageKey);}catch{throw new Error('memoDenied');}
+        memoRaw=null;memoMessage='memoDeleted';return;
+      }
+      let memo;
+      if(action==='restore'){try{memo=Core.parseWorkMemo(raw);}catch{throw new Error('memoInvalid');}}
+      for(const p of photos){
+        check();p.key=await Core.workMemoKey(p.file,job.controller.signal);check();memoDone++;renderWorkMemo();
+      }
+      checkChoices();checkStored();
+      if(action==='save'){
+        memo=Core.makeWorkMemo(photos,groups);
+        const self=Core.planWorkMemo(memo,photos,groups);
+        const summary={saved:true,total:photos.length,kept:photos.filter(p=>p.kept).length,reviewed:memo.reviewed.length,ambiguous:self.ambiguous};
+        if(!self.matched){memoMessage='memoNoUnique';memoReport=summary;return;}
+        if(raw!==null||self.ambiguous){
+          const msg=[raw!==null?translate('memoReplaceNote'):'',memoSummary(summary),self.ambiguous?translate('memoSkip'):''].filter(Boolean).join(' ');
+          if(!await memoAsk(raw!==null?'memoReplace':'memoSave',msg,'memoSave',raw!==null))return;
+        }
+        checkChoices();checkStored();const value=JSON.stringify(memo);
+        try{localStorage.setItem(memoStorageKey,value);}catch{throw new Error('memoDenied');}
+        memoRaw=value;memoMessage='memoSaved';memoReport=summary;
+      }else{
+        const plan=Core.planWorkMemo(memo,photos,groups);
+        const marks=new Set(plan.reviewIds);
+        if(!plan.keepIds.some(id=>!byId(id).kept)&&!groups.some(g=>marks.has(g.id)&&!g.reviewed)){
+          memoReport=plan;memoMessage='memoNoMarks';return;
+        }
+        if(!await memoAsk('memoUseTitle',memoSummary(plan)+' '+translate('memoUseNote'),'memoRestore'))return;
+        checkChoices();checkStored();
+        for(const id of plan.keepIds)byId(id).kept=true;
+        if(groups.some(g=>marks.has(g.id)&&!g.reviewed)){
+          invalidateSimilarity();state.groupingRevision++;
+          state.groups=groups.map(g=>marks.has(g.id)?{...g,reviewed:true}:g);
+        }
+        AppToast.dismiss();memoReport=plan;memoMessage='memoApplied';render();
+      }
+    }catch(e){
+      if(memoJob!==job)return;
+      memoReport=null;const allowed=['memoInvalid','memoChanged','memoDenied','memoCancelled'];
+      memoMessage=e?.name==='AbortError'?'memoCancelled':allowed.includes(e?.message)?e.message:'memoReadError';
+    }finally{
+      if(memoJob===job){memoJob=null;renderWorkMemo();
+        if(document.activeElement===document.body && $('#workMemo').open)$('#workMemo > summary').focus({preventScroll:true});
+      }
+    }
+  }
+  for(const [id,action] of [['saveMemoButton','save'],['restoreMemoButton','restore'],['deleteMemoButton','delete']]){
+    $('#'+id).addEventListener('click',()=>void handleWorkMemo(action));
+  }
+
   function failureText(code) { return translate(({UNSUPPORTED_IMAGE:'unsupported',INVALID_IMAGE:'invalid',ANIMATED_IMAGE:'animated',IMAGE_TOO_LARGE:'largeImage',EMPTY:'emptyFile',CANCELLED:'loadCancelled'})[code]||'invalid'); }
   function renderErrors() { $('#errorsPanel').hidden=!state.failures.length;$('#errorsSummary').textContent=`${state.failures.length} ${translate('failed')}`;$('#errorList').replaceChildren(...state.failures.map(item=>el('li','',`${item.file.name}: ${failureText(item.code)}`)));$('#retryButton').disabled=!!state.load; }
-  function render() { $('#sessionSummary').textContent=summary();$('#clearButton').disabled=!ready().length&&!state.failures.length&&!state.load;$('#sessionBar').hidden=$('#clearButton').disabled;$('#dropZone').classList.toggle('compact',!!ready().length);renderGroups();renderSimilarity();renderGrid();renderCompare();renderSave();renderErrors();renderPreview();mobile.setEnabled('compare',!!ready().length);syncZoomKeyboard();if(state.load)updateLoadProgress(); }
+  function render() { renderWorkMemo();$('#sessionSummary').textContent=summary();$('#clearButton').disabled=!ready().length&&!state.failures.length&&!state.load;$('#sessionBar').hidden=$('#clearButton').disabled;$('#dropZone').classList.toggle('compact',!!ready().length);renderGroups();renderSimilarity();renderGrid();renderCompare();renderSave();renderErrors();renderPreview();mobile.setEnabled('compare',!!ready().length);syncZoomKeyboard();if(state.load)updateLoadProgress(); }
   function assertCurrent(generation,signal){if(generation!==state.generation||signal.aborted)throw new DOMException('Cancelled','AbortError');}
   async function measurePhotoQuality(photo,generation,signal){
     // Reuse the oriented thumbnail: one small decode and one bounded pixel buffer at a time.
@@ -759,7 +974,14 @@
   }
   function addFiles(files){const list=Array.from(files);if(!list.length)return;invalidateFaces();invalidateSimilarity();state.inputRevision++;stopAnalysis();state.queue.push(...list);if(state.load){state.load.total+=list.length;updateLoadProgress();}else void runQueue();}
   function activePhoto(){return byId(state.pair[state.active]);}
-  function movePhoto(delta,preview=false){const candidates=preview?state.previewIds.map(byId).filter(Boolean):comparisonPhotos();const id=preview?state.previewId:state.pair[state.active];const index=candidates.findIndex(p=>p.id===id);if(!candidates.length)return;const next=candidates[(index+delta+candidates.length)%candidates.length];if(preview){state.previewId=next.id;$('#previewZoom').value='fit';renderPreview();releaseUnusedFullUrls();}else{state.pair[state.active]=next.id;renderCompare();}}
+  function movePhoto(delta,preview=false){
+    const index=compareView.pinned?1:state.active;
+    const ids=preview?state.previewIds.filter(byId):comparisonPhotos().map(p=>p.id);
+    const next=nextCompareId(ids,preview?state.previewId:state.pair[index],delta,preview?null:compareView.pinned);
+    if(!next)return;
+    if(preview){state.previewId=next;$('#previewZoom').value='fit';renderPreview();releaseUnusedFullUrls();}
+    else{state.active=index;state.pair[index]=next;renderCompare();}
+  }
   let previewReturnHost = $('#toastHost'),previewSimilarityReturn=null,previewOpener=null,previewFromSave=false;
   function openPreview(id,opener,candidates){previewOpener=opener;previewFromSave=!!opener.closest('#savePage');previewSimilarityReturn=opener.dataset.similarityPhotoId||null;previewReturnHost=(previewSimilarityReturn?$('#groupToastHost'):null)||opener.closest('.photo-card')?.querySelector('.photo-info') || (opener.closest('#savePage') ? $('#saveToastHost') : document.querySelector(`[data-slot="${state.active}"]`)) || $('#toastHost');if(!byId(id))return;state.previewIds=candidates.map(p=>p.id);if(!state.previewIds.includes(id))state.previewIds=[id,...state.previewIds];state.previewId=id;$('#previewZoom').value='fit';renderPreview();if(!$('#previewDialog').open)$('#previewDialog').showModal();$('#previewToastHost').append($('#appToast'));syncZoomKeyboard();}
   function renderPreview(){const photo=byId(state.previewId);if(!photo)return;$('#previewName').textContent=photo.name;renderPhotoQuality($('#qualityPreview'),photo,true);const img=$('#previewImage');const url=getFullUrl(photo);if(img.src!==url){img.src=url;$('#previewViewport').scrollTo(0,0);}img.alt=photo.name;zoomImage(img,$('#previewViewport'),photo,$('#previewZoom').value);$('#previewKeep').textContent=translate(photo.kept?'kept':'keep');$('#previewKeep').setAttribute('aria-pressed',String(photo.kept));$('#previewPrevious').disabled=state.previewIds.filter(byId).length<2;$('#previewNext').disabled=state.previewIds.filter(byId).length<2;}
@@ -926,12 +1148,34 @@
   $('#retryZipBatchDownloadButton').addEventListener('click',()=>downloadZipBatch(true));
   $('#nextZipBatchButton').addEventListener('click',advanceZipBatch);$('#finishZipBatchesButton').addEventListener('click',advanceZipBatch);
   $('#closeZipBatchesButton').addEventListener('click',()=>void closeZipBatches());
-  function resetSession(){ for(const id of ['#pickerOptions','#groupBreakdown','#similarityTools'])$(id).open=false;state.selectionListStatus='';disposeZipBatches();state.zipPlanError=null; invalidateFaces();invalidateSimilarity('');state.similarityMessage='';$('#toastHost').append($('#appToast'));stopAnalysis();state.qualityResults.clear();state.groups=[];state.groupFilter='';state.analysisMessage='';state.inputRevision++;state.groupingRevision++;if($('#groupDialog').open)$('#groupDialog').close();state.generation++;state.load?.controller.abort();state.exporting?.controller.abort();state.load=null;state.exporting=null;state.queue=[];state.photos.forEach(photo=>URL.revokeObjectURL(photo.thumbnailUrl));state.photos=[];photoIndex.clear();photoGroups.clear();groupPositions.clear();cardViews.clear();keyedRows=new WeakMap();qualityViews=new WeakMap();state.failures=[];state.pair=[null,null];state.previewId=null;state.previewIds=[];state.fullUrls.forEach(url=>URL.revokeObjectURL(url));state.fullUrls.clear();$('#photoGrid').replaceChildren();$('#selectA').replaceChildren();$('#selectB').replaceChildren();['#imageA','#imageB','#previewImage'].forEach(selector=>$(selector).removeAttribute('src'));$('#loadProgress').hidden=true;$('#exportProgress').hidden=true;setExportMessage('');if($('#previewDialog').open)$('#previewDialog').close();AppToast.dismiss();mobile.showPage('photos');render();}
-  $('#addButton').addEventListener('click',()=>$('#fileInput').click());$('#fileInput').addEventListener('change',event=>{addFiles(event.target.files);event.target.value='';});$('#folderButton').hidden=!('webkitdirectory' in document.createElement('input'));$('#folderButton').addEventListener('click',()=>$('#folderInput').click());$('#folderInput').addEventListener('change',event=>{addFiles(event.target.files);event.target.value='';});$('#fileFallbackButton').addEventListener('click',()=>$('#fileFallbackInput').click());$('#fileFallbackInput').addEventListener('change',event=>{addFiles(event.target.files);event.target.value='';});
+  function resetSession(){ memoJob?.controller.abort();memoJob=null;memoMessage='';memoReport=null;$('#workMemo').open=false;for(const id of ['#pickerOptions','#groupBreakdown','#similarityTools'])$(id).open=false;state.selectionListStatus='';disposeZipBatches();state.zipPlanError=null; invalidateFaces();invalidateSimilarity('');state.similarityMessage='';$('#toastHost').append($('#appToast'));stopAnalysis();state.qualityResults.clear();state.groups=[];state.groupFilter='';state.analysisMessage='';state.inputRevision++;state.groupingRevision++;if($('#groupDialog').open)$('#groupDialog').close();state.generation++;state.load?.controller.abort();state.exporting?.controller.abort();state.load=null;state.exporting=null;state.queue=[];state.photos.forEach(photo=>URL.revokeObjectURL(photo.thumbnailUrl));state.photos=[];photoIndex.clear();photoGroups.clear();groupPositions.clear();cardViews.clear();keyedRows=new WeakMap();qualityViews=new WeakMap();state.failures=[];state.pair=[null,null];state.previewId=null;state.previewIds=[];state.fullUrls.forEach(url=>URL.revokeObjectURL(url));state.fullUrls.clear();$('#photoGrid').replaceChildren();$('#selectA').replaceChildren();$('#selectB').replaceChildren();['#imageA','#imageB','#previewImage'].forEach(selector=>$(selector).removeAttribute('src'));$('#loadProgress').hidden=true;$('#exportProgress').hidden=true;setExportMessage('');if($('#previewDialog').open)$('#previewDialog').close();AppToast.dismiss();mobile.showPage('photos');render();}
+  const pickerOptions=$('#pickerOptions'),pickerToggle=pickerOptions.querySelector('summary');
+  function closeImportOptions(focusToggle=false){if(!pickerOptions.open)return;pickerOptions.open=false;if(focusToggle)pickerToggle.focus();}
+  function chooseImportInput(selector){closeImportOptions(true);$(selector).click();}
+  pickerOptions.addEventListener('keydown',event=>{if(event.key==='Escape'&&pickerOptions.open){event.preventDefault();event.stopPropagation();closeImportOptions(true);}});
+  pickerOptions.addEventListener('focusout',event=>{if(event.relatedTarget&&!pickerOptions.contains(event.relatedTarget))closeImportOptions();});
+  document.addEventListener('click',event=>{if(!pickerOptions.contains(event.target))closeImportOptions();});
+  $('#addButton').addEventListener('click',()=>$('#fileInput').click());$('#fileInput').addEventListener('change',event=>{addFiles(event.target.files);event.target.value='';});$('#folderButton').hidden=!('webkitdirectory' in document.createElement('input'));$('#folderButton').addEventListener('click',()=>chooseImportInput('#folderInput'));$('#folderInput').addEventListener('change',event=>{addFiles(event.target.files);event.target.value='';});$('#fileFallbackButton').addEventListener('click',()=>chooseImportInput('#fileFallbackInput'));$('#fileFallbackInput').addEventListener('change',event=>{addFiles(event.target.files);event.target.value='';});
   const drop=$('#dropZone');['dragenter','dragover'].forEach(type=>drop.addEventListener(type,event=>{event.preventDefault();drop.classList.add('drag-over');}));['dragleave','drop'].forEach(type=>drop.addEventListener(type,()=>drop.classList.remove('drag-over')));drop.addEventListener('drop',event=>{event.preventDefault();addFiles(event.dataTransfer.files);});window.addEventListener('dragover',event=>event.preventDefault());window.addEventListener('drop',event=>event.preventDefault());
   $('#cancelLoadButton').addEventListener('click',()=>state.load?.controller.abort());$('#retryButton').addEventListener('click',()=>{const files=state.failures.map(item=>item.file);state.failures=[];addFiles(files);});$('#cancelExportButton').addEventListener('click',()=>state.exporting?.controller.abort());$('#downloadButton').addEventListener('click',exportZip);
-  $('#clearButton').addEventListener('click',async()=>{if(await AppConfirm.ask({title:translate('clearTitle'),message:translate('clearMessage')+(state.zipBatches?.url?' '+translate('zipCloseMessage'):''),confirmLabel:translate('clearAction'),cancelLabel:translate('cancel'),tone:'danger'}))resetSession();});
-  ['A','B'].forEach((slot,index)=>{$(`#slot${slot}`).addEventListener('click',()=>{state.active=index;renderCompare();});$(`#select${slot}`).addEventListener('change',event=>{state.active=index;state.pair[index]=event.target.value;renderCompare();});$(`#keep${slot}`).addEventListener('click',()=>{state.active=index;selectPhoto(byId(state.pair[index]));});});$('#compareZoom').addEventListener('change',()=>{state.faceSelected=[null,null];state.faceWhole=[false,false];renderCompare();});$('#previousButton').addEventListener('click',()=>movePhoto(-1));$('#nextButton').addEventListener('click',()=>movePhoto(1));$('#openPreviewButton').addEventListener('click',event=>openPreview(state.pair[state.active],event.currentTarget,comparisonPhotos()));$('#previewPrevious').addEventListener('click',()=>movePhoto(-1,true));$('#previewNext').addEventListener('click',()=>movePhoto(1,true));$('#previewKeep').addEventListener('click',()=>selectPhoto(byId(state.previewId)));$('#previewZoom').addEventListener('change',renderPreview);
+  $('#clearButton').addEventListener('click',async()=>{if(await AppConfirm.ask({title:translate('clearTitle'),message:translate('clearMessage')+(memoRaw!==null?' '+translate('memoResetKeeps'):'')+(state.zipBatches?.url?' '+translate('zipCloseMessage'):''),confirmLabel:translate('clearAction'),cancelLabel:translate('cancel'),tone:'danger'}))resetSession();});
+  $('#linkComparePosition').addEventListener('change',event=>{
+    compareView.linked=event.target.checked;compareView.offsets=[null,null];
+    if(compareView.linked){trackCompareScroll(state.active,true);syncComparePosition();}
+  });
+  ['A','B'].forEach((slot,index)=>$('#viewport'+slot).addEventListener('scroll',()=>trackCompareScroll(index),{passive:true}));
+  $('#pinCompareA').addEventListener('change',event=>{
+    if(event.target.checked&&(!state.pair[0]||!state.pair[1]||state.pair[0]===state.pair[1]))return;
+    compareView.pinned=event.target.checked?state.pair[0]:null;compareView.pinNotice=null;renderCompare();
+  });
+  $('#promoteCompareB').addEventListener('click',()=>{
+    const [a,b]=state.pair;
+    if(!compareView.pinned||a!==compareView.pinned||!b||a===b||!comparisonPhotos().some(p=>p.id===b))return;
+    state.pair=[b,a];compareView.pinned=b;state.active=0;renderCompare();
+  });
+  ['A','B'].forEach((slot,index)=>{$(`#slot${slot}`).addEventListener('click',()=>{state.active=index;renderCompare();});$(`#select${slot}`).addEventListener('change',event=>{const id=event.target.value;
+      if((compareView.pinned&&(index===0||id===compareView.pinned))||!comparisonPhotos().some(p=>p.id===id))return;
+      state.active=index;state.pair[index]=id;renderCompare();});$(`#keep${slot}`).addEventListener('click',()=>{state.active=index;selectPhoto(byId(state.pair[index]));});});$('#compareZoom').addEventListener('change',()=>{state.faceSelected=[null,null];state.faceWhole=[false,false];renderCompare();});$('#previousButton').addEventListener('click',()=>movePhoto(-1));$('#nextButton').addEventListener('click',()=>movePhoto(1));$('#openPreviewButton').addEventListener('click',event=>openPreview(state.pair[state.active],event.currentTarget,comparisonPhotos()));$('#previewPrevious').addEventListener('click',()=>movePhoto(-1,true));$('#previewNext').addEventListener('click',()=>movePhoto(1,true));$('#previewKeep').addEventListener('click',()=>selectPhoto(byId(state.previewId)));$('#previewZoom').addEventListener('change',renderPreview);
   $('#languageButton').addEventListener('click',()=>{language=language==='ja'?'en':'ja';writeStorage(storageKeys.language,language);applyLanguage();});$('#helpButton').addEventListener('click',()=>$('#helpDialog').showModal());$('#closeHelpButton').addEventListener('click',()=>$('#helpDialog').close());$('#closePreviewButton').addEventListener('click',()=>$('#previewDialog').close());
   [$('#helpDialog'),$('#previewDialog')].forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}));$('#previewDialog').addEventListener('close',()=>{const hadPreview=!!state.previewId;state.previewId=null;$('#previewImage').removeAttribute('src');const toast=$('#appToast');(previewReturnHost.isConnected ? previewReturnHost : $('#toastHost')).append(toast);if(hadPreview&&toast.classList.contains('show'))revealToast();releaseUnusedFullUrls();if(previewSimilarityReturn){const button=[...document.querySelectorAll('.similarity-photo')].find(n=>n.dataset.similarityPhotoId===previewSimilarityReturn);(button||(!$('#findSimilarButton').disabled?$('#findSimilarButton'):$('#addButton'))).focus({preventScroll:true});previewSimilarityReturn=null;}else if(hadPreview&&previewFromSave&&!previewOpener?.isConnected){const target=$('#selectedList button')||(!outputFilename.disabled?outputFilename:$('#selectionListOptions > summary'));target.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});target.focus({preventScroll:true});}previewOpener=null;previewFromSave=false;syncZoomKeyboard();});
   document.addEventListener('keydown',event=>{if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;if(event.target.closest('input,textarea,select,[contenteditable="true"],.image-viewport'))return;if($('#helpDialog').open||$('#appConfirmDialog').open||$('#groupDialog').open||$('#similarityScopeDialog').open)return;const preview=$('#previewDialog').open;if(!preview&&window.matchMedia('(max-width:600px)').matches&&mobile.currentPage()!=='compare')return;if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();movePhoto(event.key==='ArrowLeft'?-1:1,preview);}else if(event.key==='Enter'&&!event.target.closest('button,a,summary')){event.preventDefault();selectPhoto(preview?byId(state.previewId):activePhoto());}});
