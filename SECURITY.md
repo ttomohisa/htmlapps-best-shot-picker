@@ -64,7 +64,7 @@ Original File objects remain immutable. ZIP export flattens and sanitizes names,
 
 ## Photo grouping boundary
 
-The grouping path reads only JPEG orientation and capture/digitized timestamp metadata. GPS and unrelated EXIF data are not followed. Thumbnails/descriptors/digests remain session-only and are not logged or transmitted. SHA-256 uses sequential native whole-file buffers up to 64 MiB per candidate; matching hashes undergo bounded byte verification. This budget is not a guarantee for every low-memory device. Analysis failure never changes Keep choices or original files.
+The grouping path reads only JPEG orientation and capture/digitized timestamp metadata. GPS and unrelated EXIF data are not followed. Grouping thumbnails, descriptors and duplicate-check digests remain session-only and are not logged or transmitted. The duplicate check uses sequential native SHA-256 of whole-file buffers up to 64 MiB per candidate; matching digests undergo bounded byte verification. Work-memo identifiers use a separate bounded-block calculation. This budget is not a guarantee for every low-memory device. Analysis failure never changes Keep choices or original files.
 
 ## Optional local embedding boundary (v0.5)
 

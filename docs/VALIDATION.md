@@ -6,13 +6,13 @@ The feature regressions cover linked pan and mobile A/B switching across image d
 
 ## v1.0.0 release and evidence index — 2026-10-18
 
-Candidate: **v1.0.0**, a release-only alignment of the existing product. The owner approved a limited release with explicit supported scope and unverified conditions; this changes the release contract, not the recorded results. See [APP_SPEC §27](../APP_SPEC.md) and [DEVELOPMENT_PLAN §19](../DEVELOPMENT_PLAN.md). No new runtime feature, model, dependency or standard CI workload is added.
+Historical candidate: **v1.0.0**, a release-only alignment of the existing product. The owner approved a limited release with explicit supported scope and unverified conditions; this changes the release contract, not the recorded results. See [APP_SPEC §27](../APP_SPEC.md) and [DEVELOPMENT_PLAN §19](../DEVELOPMENT_PLAN.md). No new runtime feature, model, dependency or standard CI workload is added.
 
 ### Routine browser / photographic evaluation separation — 2026-10-19
 
 The owner approved keeping the nine routine browser scripts independent of London photo acquisition. The explicit `photographic` validation profile retains the same original hashes, evaluation functions and ≥11/12 useful-frontal-crop criterion; run it for face-processing changes or a photographic-evaluation milestone as described in [the probe guide](../experiments/face-detection/README.md#routine-checks-and-explicit-photographic-evaluation). A failed acquisition remains a failed photographic job, not a pass.
 
-**This PR revision: London photographic evaluation not run.** The earlier [successful run 39172590923](https://github.com/ttomohisa/htmlapps-best-shot-picker/actions/runs/39172590923), head `c1d391d68748af3ca799cb70f7da4a38cb4b8239`, recorded 12/12 useful frontal crops and zero extra candidates in artifact `12152524036`. Face model/geometry/evaluation sources are unchanged since that run; `src/app.js` from its state definition onward is byte-identical (SHA-256 `e5910e4dca3b2128627fcb7312c2901eed19ca4a6a2bff32015d1807143518e1`). This is revision-specific prior evidence, not a new photographic pass or a broad accuracy claim. The later acquisition HTTP 500 prevented fresh evaluation and was not a product-test result.
+**The v1.0.0 candidate did not rerun the London photographic evaluation.** The earlier [successful run 39172590923](https://github.com/ttomohisa/htmlapps-best-shot-picker/actions/runs/39172590923), head `c1d391d68748af3ca799cb70f7da4a38cb4b8239`, recorded 12/12 useful frontal crops and zero extra candidates in artifact `12152524036`. Face model/geometry/evaluation sources are unchanged since that run; `src/app.js` from its state definition onward is byte-identical (SHA-256 `e5910e4dca3b2128627fcb7312c2901eed19ca4a6a2bff32015d1807143518e1`). This is revision-specific prior evidence, not a new photographic pass or a broad accuracy claim. The later acquisition HTTP 500 prevented fresh evaluation and was not a product-test result.
 
 ### Owner ZIP confirmation and provider limitation
 

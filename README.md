@@ -35,7 +35,7 @@ Mobile views: [Add photos](assets/screenshot-mobile-import.png) · [After import
 
 ### Download and use offline
 
-1. Open [best-shot-picker.html](https://github.com/ttomohisa/htmlapps-best-shot-picker/blob/main/best-shot-picker.html) and choose GitHub's **Download raw file**.
+1. Download the HTML from [GitHub Releases](https://github.com/ttomohisa/htmlapps-best-shot-picker/releases), or use **Download raw file** on [the HTML from the main branch](https://github.com/ttomohisa/htmlapps-best-shot-picker/blob/main/best-shot-picker.html).
 2. Open the saved HTML in your browser. It works offline without installation or a local server.
 
 ### Build your own copy
@@ -68,7 +68,7 @@ Similar-photo search accepts at least two automatic, unreviewed groups, up to 36
 
 | Key | Action |
 | --- | --- |
-| ← / → | Browse the active photo |
+| ← / → | Browse the active photo (B when A is pinned) |
 | Enter | Keep / unkeep when focus is on the page |
 | Esc | Close a dialog |
 | Tab into an enlarged image, then arrow keys | Pan within the image |
@@ -85,7 +85,7 @@ The included GitHub Pages workflow rebuilds and publishes `main` automatically. 
 
 - Photos and models are processed locally. No image uploads, analytics, or remote AI calls; runtime connections are blocked by CSP.
 - ZIPs preserve original bytes, including **EXIF, GPS location, and other metadata**. Check them before sharing. Original files are never overwritten or deleted.
-- **A work memo is optional.** In **Save → Work memo**, record your choices before closing. At the same address in the same browser, add the original files again and apply the memo. Keep marks are added to uniquely matching files; Reviewed returns only for groups with exactly the same members. File order and names can change, but edited files and identical copies cannot be safely matched.
+- **A work memo is optional.** In **Save → Work memo**, record your choices before closing. At the same address in the same browser, add the original files again and apply the memo. Keep marks are added to uniquely matching files; Reviewed marks are added only to groups with exactly the same members. Existing marks stay in place. File order and names can change, but edited files and identical copies cannot be safely matched.
 - The memo holds matching keys and marks, not photos, filenames, paths or EXIF fields. Start over clears the screen, not the memo. Use **Delete memo** on a shared device. Browser data removal or private browsing may erase it. Nothing is saved automatically except the language preference.
 
 ## Limitations
