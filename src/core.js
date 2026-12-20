@@ -761,7 +761,79 @@
     return { sets, statuses };
   }
 
-  const api = Object.freeze({ sanitizeFilename, zipFilename, zipBatchFilename, selectionListFilename, uniqueNames, planZipBatches, createSelectionList, serializeSelectionList, createZipBatch, createZip, inspectImageHeader, findExactDuplicates });
+  // The memo identifies file contents, not filenames, input order, EXIF or session IDs.
+  // Hash *every* 4 MiB block, then the ordered block digests. Only one raw block lives at a time.
+  const MEMO_BLOCK = 4 * 1024 * 1024, MEMO_LIMIT = 10000;
+  async function workMemoKey(file, signal) {
+    const chunks = Math.ceil(file.size / MEMO_BLOCK);
+    if (!Number.isSafeInteger(chunks) || chunks < 1 || chunks > 1024 * 1024) throw new Error('MEMO_FILE');
+    const hashes = new Uint8Array(chunks * 32);
+    for (let n = 0; n < chunks; n++) {
+      checkAbort(signal);
+      const from = n * MEMO_BLOCK, to = Math.min(file.size, from + MEMO_BLOCK);
+      const block = await file.slice(from, to).arrayBuffer();
+      if (block.byteLength !== to - from) throw new Error('MEMO_FILE');
+      checkAbort(signal);
+      hashes.set(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', block)), n * 32);
+    }
+    checkAbort(signal);
+    const key = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', hashes));
+    checkAbort(signal);
+    return Array.from(key, b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function makeWorkMemo(photos, groups) {
+    if (!photos.length || photos.length > MEMO_LIMIT) throw new Error('MEMO_LIMIT');
+    const index = new Map(photos.map((p, i) => [p.id, i]));
+    return {version:1, photos:photos.map(p => [p.key, p.kept ? 1 : 0]),
+      reviewed:groups.filter(g => g.reviewed).map(g => g.ids.map(id => index.get(id)))};
+  }
+  function parseWorkMemo(raw) {
+    const bad = () => { throw new Error('MEMO_INVALID'); };
+    if (typeof raw !== 'string' || raw.length > 2 * 1024 * 1024) bad();
+    const m = JSON.parse(raw);
+    if (!m || m.version !== 1 || !Array.isArray(m.photos) || !m.photos.length || m.photos.length > MEMO_LIMIT ||
+        !Array.isArray(m.reviewed) || m.reviewed.length > m.photos.length) bad();
+    for (const row of m.photos) {
+      if (!Array.isArray(row) || row.length !== 2 || typeof row[0] !== 'string' || !/^[a-f0-9]{64}$/.test(row[0]) || (row[1] !== 0 && row[1] !== 1)) bad();
+    }
+    const seen = new Set();
+    for (const members of m.reviewed) {
+      if (!Array.isArray(members) || !members.length || members.length > m.photos.length) bad();
+      for (const i of members) {
+        if (!Number.isInteger(i) || i < 0 || i >= m.photos.length || seen.has(i)) bad();
+        seen.add(i);
+      }
+    }
+    return m;
+  }
+  function planWorkMemo(memo, photos, groups) {
+    const byKey = new Map(), byId = new Map(), counts = new Map();
+    for (const p of photos) { if (!byKey.has(p.key)) byKey.set(p.key, []); byKey.get(p.key).push(p); byId.set(p.id, p); }
+    for (const [key] of memo.photos) counts.set(key, (counts.get(key) || 0) + 1);
+    const keepIds = [], reviewIds = [], matchedKeys = new Set();
+    let missing = 0, ambiguous = 0;
+    for (const [key, keep] of memo.photos) {
+      const current = byKey.get(key);
+      if (!current) { missing++; continue; }
+      if (counts.get(key) !== 1 || current.length !== 1) { ambiguous++; continue; }
+      matchedKeys.add(key);
+      if (keep) keepIds.push(current[0].id);
+    }
+    // Equal contents occurring twice cannot tell us which occurrence the user marked.
+    const groupByMembers = new Map();
+    for (const g of groups) {
+      const keys = g.ids.map(id => byId.get(id)?.key);
+      if (!g.pending && keys.length && keys.every(k => matchedKeys.has(k))) groupByMembers.set(keys.sort().join(','), g.id);
+    }
+    for (const rows of memo.reviewed) {
+      const keys = rows.map(i => memo.photos[i][0]), id = groupByMembers.get(keys.sort().join(','));
+      if (id !== undefined) reviewIds.push(id);
+    }
+    return {keepIds, reviewIds, matched:matchedKeys.size, missing, ambiguous,
+      extra:photos.filter(p => !counts.has(p.key)).length, skippedGroups:memo.reviewed.length-reviewIds.length};
+  }
+
+  const api = Object.freeze({ workMemoKey, makeWorkMemo, parseWorkMemo, planWorkMemo, sanitizeFilename, zipFilename, zipBatchFilename, selectionListFilename, uniqueNames, planZipBatches, createSelectionList, serializeSelectionList, createZipBatch, createZip, inspectImageHeader, findExactDuplicates });
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.BestShotCore = api;
 })(typeof window !== 'undefined' ? window : null);
