@@ -408,7 +408,16 @@ async function reviewNavigation(run) {
   assert.match(await page.locator('#nextUnreviewedButton').textContent(),/未確認/);assert.match(await page.locator('#reviewAndNextButton').textContent(),/確認済み/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Narrow Japanese review controls do not overflow');
   await page.locator('#nextUnreviewedButton').click();assert.equal(await page.locator('#groupFilter').inputValue(),'g-p3');
-  await page.locator('#reviewAndNextButton').click();await page.locator('#appToastAction').click();
+  const photoVisible=()=>page.locator('#imageA').evaluate(img=>{
+    const r=img.getBoundingClientRect(),top=document.querySelector('.app-header').getBoundingClientRect().bottom,bottom=document.querySelector('#appMobileBottomBar').getBoundingClientRect().top;
+    return Math.min(r.bottom,bottom)-Math.max(r.top,top)>Math.min(100,r.height*.6);
+  });
+  assert(await photoVisible(),'Next brings the new photo above the mobile navigation');
+  await page.locator('#reviewAndNextButton').click();
+  assert(await photoVisible(),'Mark reviewed shows the next photo without first scrolling');
+  assert(await page.locator('#appToastAction').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=document.querySelector('.app-header').getBoundingClientRect().bottom&&r.bottom<=document.querySelector('#appMobileBottomBar').getBoundingClientRect().top;}),'Undo is visible alongside the new photo');
+  await page.locator('#appToastAction').click();
+  assert(await photoVisible(),'Undo returns to the photo itself');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'selectA');
   await page.locator('#reviewProgress').scrollIntoViewIfNeeded();await shot(run,'review-navigation-ja-narrow');
   await page.setViewportSize({width:1360,height:900});await page.locator('#languageButton').click();await page.locator('#reviewProgress').scrollIntoViewIfNeeded();await shot(run,'review-navigation-en-desktop');

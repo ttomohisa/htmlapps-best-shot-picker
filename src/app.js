@@ -510,10 +510,14 @@
     $('#reviewAndNextButton').disabled=busy||!current||current.reviewed;
     setTextIfChanged($('#reviewAndNextButton'),translate(next?'reviewAndNext':'reviewLast'));
   }
+  function showReviewPhotos() {
+    $('#selectA').focus({preventScroll:true});
+    $('#comparePhotoToastHost').scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  }
   function goToNextUnreviewedGroup() {
     if(state.load||state.analysis)return;
     const next=nextUnreviewedGroup(state.groups,state.groupFilter);if(!next)return;
-    state.groupFilter=next.id;state.active=0;$('#compareZoom').value='fit';render();
+    state.groupFilter=next.id;state.active=0;$('#compareZoom').value='fit';render();showReviewPhotos();
   }
   function reviewCurrentGroup() {
     const current=state.groups.find(group=>group.id===state.groupFilter);
@@ -523,14 +527,15 @@
     invalidateSimilarity();state.groupingRevision++;state.groups=result.groups;state.analysisMessage='';
     state.groupFilter=nextUnreviewedGroup(state.groups,sourceId)?.id||sourceId;
     state.active=0;$('#compareZoom').value='fit';render();
-    $('#compareReviewToastHost').append($('#appToast'));
+    const advanced=state.groupFilter!==sourceId;
+    $(advanced?'#comparePhotoToastHost':'#compareReviewToastHost').append($('#appToast'));
     const restore=()=>$('#selectA').focus({preventScroll:true});
     showToast(translate('reviewChanged'),{messageKey:'reviewChanged',actionLabel:translate('undo'),duration:7000,onRestoreFocus:restore,onAction:()=>{
       if(state.generation!==generation)return;
       invalidateSimilarity();stopAnalysis();state.groupingRevision++;state.groups=Groups.undoEdit(state.groups,result.patch);
-      state.groupFilter=sourceId;state.active=0;$('#compareZoom').value='fit';render();restore();
+      state.groupFilter=sourceId;state.active=0;$('#compareZoom').value='fit';render();showReviewPhotos();
     }});
-    restore();revealToast();
+    if(advanced)showReviewPhotos();else{restore();revealToast();}
   }
   $('#nextUnreviewedButton').addEventListener('click',goToNextUnreviewedGroup);
   // A double-click must not review the next group before it has been inspected.
