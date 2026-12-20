@@ -574,6 +574,7 @@
       border-radius: 0; background: transparent;
     }
     @media (max-width: 600px) {
+      #comparePage .face-controls button { scroll-margin-block: calc(var(--header-height) + 10px) calc(var(--app-mobile-bottom-bar-height) + env(safe-area-inset-bottom) + 10px); }
       body:has(#comparePage.is-mobile-active) .page-intro,
       body:has(#savePage.is-mobile-active) .page-intro { display:none; }
     }
