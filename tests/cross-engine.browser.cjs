@@ -1,3 +1,4 @@
+const {openDisclosure}=require('./open-disclosure.cjs');
 /* Bounded Playwright engine acceptance for canonical file:// artifacts.
  * Existing generated JPEG/PNG/still-WebP fixtures; no user photos or model
  * accuracy claims. Engine results are not actual Safari/physical-phone evidence.
@@ -112,7 +113,7 @@ function batchFixtures() {
   return [1, 2, 3].map(index => ({ name: `synthetic-${index}.png`, mimeType: 'image/png', buffer: syntheticPNG(index, 12 * MiB) }));
 }
 function analysisFinished() {
-  return /Analysis finished\.|解析が終わりました。/.test(document.querySelector('#analysisResult').textContent);
+  return /Analysis finished\.|解析完了/.test(document.querySelector('#analysisResult').textContent);
 }
 async function idle(page, count) {
   await page.locator('#loadProgress').waitFor({ state: 'hidden' });
@@ -390,20 +391,20 @@ async function reviewNavigation(run) {
   await page.locator('#appToastAction').click();assert.match(await page.locator('#reviewProgress').textContent(),/2 \/ 3/);
   await page.locator('#keepA').click();await page.locator('#reviewAndNextButton').focus();await page.keyboard.down('Space');await page.keyboard.down('Space');await page.keyboard.up('Space');
   assert.equal(await page.locator('.photo-card.kept').count(),1,'Review leaves Keep untouched');
-  await page.locator('#analyzeButton').click();await idle(page,4);
+  await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await idle(page,4);
   assert.match(await page.locator('#reviewProgress').textContent(),/All groups reviewed/,'Ordinary reanalysis preserves reviewed state');
   await originals(page,[files[0]],'review-original');
-  await page.locator('#regroupButton').click();await page.locator('#appConfirmOk').click();await idle(page,4);
+  await openDisclosure(page,'#groupBreakdown');await page.locator('#regroupButton').click();await page.locator('#appConfirmOk').click();await idle(page,4);
   assert.match(await page.locator('#reviewProgress').textContent(),/0 \/ 3/);
   await page.evaluate(()=>{window.__reviewHeld=[];const digest=crypto.subtle.digest.bind(crypto.subtle);crypto.subtle.digest=(...args)=>digest(...args).then(value=>window.__reviewHold?new Promise(resolve=>window.__reviewHeld.push(()=>resolve(value))):value);window.__reviewHold=true;});
-  await page.locator('#analyzeButton').click();await page.waitForFunction(()=>window.__reviewHeld.length>0);
+  await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await page.waitForFunction(()=>window.__reviewHeld.length>0);
   assert(await page.locator('#nextUnreviewedButton').isDisabled());assert(await page.locator('#reviewAndNextButton').isDisabled());
   await page.locator('#organizeButton').click();await page.locator('#groupDialog').press('Escape');
   assert(await page.locator('#nextUnreviewedButton').isEnabled(),'Organize cancellation refreshes direct review controls');
   assert(await page.locator('#reviewAndNextButton').isEnabled());
   await page.evaluate(()=>{window.__reviewHold=false;window.__reviewHeld.splice(0).forEach(release=>release());});
   await page.locator('#analysisProgress').waitFor({state:'hidden'});
-  await page.locator('#analyzeButton').click();await idle(page,4);
+  await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await idle(page,4);
   await page.setViewportSize({width:320,height:480});await page.locator('[data-mobile-key="compare"]').click();await page.locator('#languageButton').click();
   assert.match(await page.locator('#nextUnreviewedButton').textContent(),/未確認/);assert.match(await page.locator('#reviewAndNextButton').textContent(),/確認済み/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Narrow Japanese review controls do not overflow');
@@ -446,12 +447,12 @@ async function groupThumbnails(run) {
   await page.evaluate(()=>{window.__groupNodes=[...document.querySelectorAll('.group-chip')].map(button=>({button,image:button.querySelector('img'),label:button.querySelector('.group-chip-label')}));});
   await page.locator('#photo-p1 .keep-button').click();await edit(null,'review');
   assert.equal(await page.locator(thumb('g-p1')).getAttribute('src'),candidate,'Keep and review do not choose the representative');
-  await page.locator(chip('g-p1')).press('Enter');assert.equal(await page.locator('#groupFilter').inputValue(),'g-p1');
+  await openDisclosure(page,'#groupBreakdown');await page.locator(chip('g-p1')).press('Enter');assert.equal(await page.locator('#groupFilter').inputValue(),'g-p1');
   assert.equal(await page.locator(chip('g-p1')).getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.photo-card.kept').count(),1);
   await edit('p2','split');assert.equal(await page.locator(thumb('g-p1')).getAttribute('src'),first,'Split removes the old candidate from its source thumbnail');
   assert.equal(await page.locator(thumb('manual-p2')).getAttribute('src'),candidate);await page.locator('#appToastAction').click();
   assert.equal(await page.locator(thumb('g-p1')).getAttribute('src'),candidate,'Undo restores current membership representative');
-  await page.locator('#analyzeButton').click();await idle(page,4);
+  await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await idle(page,4);
   assert.equal(await page.locator(thumb('g-p1')).getAttribute('src'),candidate);
   assert(await page.evaluate(()=>window.__groupNodes.every(({button,image,label})=>button.isConnected&&button.querySelector('img')===image&&button.querySelector('.group-chip-label')===label)),'Stable chips retain child identities across Keep/review/edit/Undo/reanalysis');
   await originals(page,[files[0]],'group-thumbnails');
@@ -493,7 +494,7 @@ async function optionalModel(run) {
     assert.match(await page.locator('#similarityMessage').textContent(), /compar|Keep|sav/i);
   } else {
     assert(await page.locator('#findSimilarButton').isEnabled(), 'Optional search capability available before injected failure');
-    await page.locator('#findSimilarButton').click();
+    await openDisclosure(page,'#similarityTools');await page.locator('#findSimilarButton').click();
     await page.waitForFunction(() => window.__crossEngineFault.attempts > 0);
     await page.locator('#similarityProgress').waitFor({ state: 'hidden' });
     assert.match(await page.locator('#similarityMessage').textContent(), /could not finish/i);
@@ -536,7 +537,7 @@ async function scenario(browser, directory, variant, name, execute) {
   return record;
 }
 async function selfTest() {
-  for (const [text, expected] of [['Analysis finished. Review groups before keeping photos.', true], ['解析が終わりました。グループを確認して、残す写真を選んでください。', true], ['Analyzing', false], ['解析中', false], ['Analysis cancelled.', false], ['', false]]) {
+  for (const [text, expected] of [['Analysis finished. Review groups before keeping photos.', true], ['解析完了', true], ['Analyzing', false], ['解析中', false], ['Analysis cancelled.', false], ['', false]]) {
     assert.equal(require('node:vm').runInNewContext('(' + analysisFinished.toString() + ')()', { document: { querySelector: () => ({ textContent: text }) } }), expected, `Localized idle predicate: ${text}`);
   }
   assert.equal(engineName(), 'chromium'); for (const name of ['chromium', 'firefox', 'webkit']) assert.equal(engineName(name), name);

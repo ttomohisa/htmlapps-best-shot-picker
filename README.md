@@ -16,6 +16,8 @@ No installation or account is required. After the initial HTML loads, photos are
 
 [![Best Shot Picker showing comparison and selected photos](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-best-shot-picker/)
 
+Mobile views: [Add photos](assets/screenshot-mobile-import.png) · [After import](assets/screenshot-mobile.png)
+
 ## Features
 
 - **Bring photos together:** Add JPEG, PNG, and still WebP files, including more during a session.
@@ -42,7 +44,7 @@ On Windows, download or clone this repository and run `build-standalone.bat`. It
 
 ## Usage
 
-1. **Add photos.** Choose files, or drop photos on a computer. On a phone, use **Choose from files** if the photo picker cannot read an original. Folders are available in browsers that support them. Adding more preserves your choices.
+1. **Add photos.** Select photos, or drop them on a computer. If the phone picker cannot read an original, save it to your device and open **Other ways to add photos → Choose from files**. The same menu offers folder import where supported. Adding more preserves your choices.
 2. **Compare.** Open a photo or choose A and B. On a phone, switch with A / B. Use **Organize** to adjust groups.
 3. **Keep favorites.** Select as many as you want. Undo reverses the latest change. **Next unreviewed group** only moves; **Mark reviewed and next** records completion.
 4. **Save.** Review your choices, edit the ZIP name, and save. Open the downloaded ZIP before leaving the page.
@@ -54,6 +56,8 @@ For smaller downloads, choose **Smaller ZIPs**, a capacity, and review the plan.
 Optional JSON/CSV lists are separate files, not download receipts or session backups. Filenames can contain personal information. [File-list details](docs/SELECTION_LIST.md).
 
 ### Comparison aids and keyboard
+
+On the Photos tab, open **Group details** to see group thumbnails and analysis, or **Find similar photos** for the optional search. Neither changes what you keep just by opening it.
 
 Similar-photo search accepts at least two automatic, unreviewed groups, up to 36 photos. Review candidates before applying them. **Find faces** lets you choose a detected position to zoom in; it does not identify people or judge open eyes.
 

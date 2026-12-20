@@ -1,3 +1,4 @@
+const {openDisclosure}=require('./open-disclosure.cjs');
 /*
  * Incremental-rendering regression, using project-owned synthetic pixels only.
  * Run after the canonical build: node tests/rendering.browser.cjs
@@ -204,6 +205,7 @@ async function runCase(browser, target) {
     phase = 'Keep preserves unaffected identity, focus and writes';
     // A pointer click legitimately changes focus. Dispatch the real Keep handler
     // without moving focus, so this isolates focus loss caused by rerendering.
+    await openDisclosure(page,'#groupBreakdown');
     const focusTargets = ['#photo-p3 .keep-button', chip('g-p3'), '#selectA', '#selectedList li:first-child button:not(.remove-selection)'];
     for (const [index, selector] of focusTargets.entries()) {
       await page.locator(selector).focus();
@@ -234,7 +236,7 @@ async function runCase(browser, target) {
     await visibleCards(page, ['p3']);
     assert.equal(await page.locator('#selectA').inputValue(), 'p3');
     assert.deepEqual(await page.locator('#selectA option').evaluateAll(nodes => nodes.map(node => node.value)), ['p3']);
-    await page.locator(chip('g-p3')).click();
+    await openDisclosure(page,'#groupBreakdown');await page.locator(chip('g-p3')).click();
     await assertFocus(page, '#groupFilter', 'Deliberate chip activation');
     await visibleCards(page, ['p1', 'p2', 'p3', 'p4']);
 

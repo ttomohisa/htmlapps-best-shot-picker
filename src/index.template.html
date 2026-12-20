@@ -128,8 +128,6 @@
     .icon-button svg { width: 18px; height: 18px; display: block; }
     .dialog-close { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
     .dialog-close svg { width: 18px; height: 18px; }
-    .file-fallback-button { display: none; }
-    @media (max-width: 767px), (pointer: coarse) and (max-height: 600px) { .file-fallback-button { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0; background: transparent; color: var(--accent); font-size: 13px; font-weight: 650; min-height: 44px; cursor: pointer; } }
     .header-icon-button {
       width: auto;
       height: auto;
@@ -586,11 +584,51 @@
         min-height: 0; flex-direction: row; justify-content: space-between; flex-wrap: wrap;
         gap: 4px 12px; padding: 0; border: 0; border-radius: 0; background: transparent;
       }
-      .drop-zone .button, .drop-zone.compact .button, .file-fallback-button {
-        width: auto; min-height: 44px; margin: 0; padding: 5px 2px;
-        background: transparent; border: 0; color: var(--accent); font-size: 13px; font-weight: 600;
-      }
+
       .page-intro { padding-bottom: 12px; }
+    }
+    /* Keep the contact sheet visible. Disclosures contain extra ways to import or inspect, not basic photo actions. */
+    #addButton {display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .picker-options,.photo-disclosure {border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+    .picker-options {color:var(--muted);font-size:13px;margin-top:5px}
+    .picker-options summary,.photo-disclosure summary {display:flex;align-items:center;gap:6px;list-style:none;width:fit-content;max-width:100%;cursor:pointer;line-height:1.4;padding:8px 0}
+    .picker-options summary:focus-visible,.photo-disclosure summary:focus-visible,.text-action:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+    .picker-options summary {font-weight:500}
+    .picker-options summary::-webkit-details-marker,.photo-disclosure summary::-webkit-details-marker {display:none}
+    .picker-options>summary::after,.photo-disclosure>summary::after {content:"";width:6px;height:6px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 3px}
+    .picker-options[open]>summary::after,.photo-disclosure[open]>summary::after {transform:rotate(45deg)}
+    .picker-methods {display:grid;justify-items:start;gap:3px;padding:0 0 6px 12px}
+    .text-action {border:0;background:transparent;color:var(--text);cursor:pointer;padding:4px 0;text-align:left;font:inherit;text-decoration:underline;text-underline-offset:3px}
+    .picker-recovery {display:none}
+    #groupTools {margin:12px 0 0;padding-top:12px}
+    .photo-disclosure,.similarity-tools.photo-disclosure {margin:0;padding:0;border:0}
+    .photo-disclosure summary {font-size:13px;font-weight:600;color:var(--text)}
+    .photo-disclosure summary .muted {margin-inline-start:.6em;font-weight:400}
+    .photo-disclosure .disclosure-body {padding:0 0 12px}
+    #groupSummary,#regroupButton {margin-top:0}
+    .group-toolbar {align-items:center;margin:0 0 4px}
+    .group-actions {margin-top:8px}
+    #analysisResult:empty {margin:0}
+    @media (min-width:768px) and (not (pointer:coarse)), (min-width:768px) and (min-height:601px) {
+      #pickerOptions:has(#folderButton[hidden]) {display:none}
+    }
+    @media (max-width:767px), (pointer:coarse) and (max-height:600px) {
+      .picker-recovery {display:block;font-size:12px}
+      #photosPage .section-header {align-items:center;margin-bottom:8px}
+      #photosPage .section-header h2 {font-size:18px}
+      #addButton {min-height:44px}
+      #photosPage:not(:has(#dropZone.compact)) .section-header > div {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      #photosPage:not(:has(#dropZone.compact)) #addButton {width:100%;min-height:48px;font-size:15px}
+      #photosPage:not(:has(#dropZone.compact)) #dropZone {justify-content:center}
+      #photosPage:not(:has(#dropZone.compact)) #pickerOptions > summary {margin-inline:auto}
+      body:has(#dropZone.compact) .page-intro,#dropZone.compact .muted {display:none}
+      .text-action,.picker-options summary,.photo-disclosure summary {min-height:44px;align-content:center}
+      .picker-options {margin-top:0}
+      .photo-grid {margin-top:6px}
+      .photo-disclosure summary {padding-block:4px}
+      #groupTools {margin-top:4px;padding-top:10px}
+      .group-toolbar label {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+      .group-toolbar label span {margin:0}
     }
 </style>
 </head><body class="has-mobile-bottom-bar has-mobile-page-tabs">
@@ -621,25 +659,30 @@
         <span data-i18n="localBadge">完全ローカル処理</span>
       </div>
     </div>
-<div class="session-bar"><span id="sessionSummary" role="status" aria-live="polite"></span><button id="clearButton" class="button quiet" type="button" data-i18n="clear" disabled></button></div>
+<div id="sessionBar" class="session-bar" hidden><span id="sessionSummary" role="status" aria-live="polite"></span><button id="clearButton" class="button quiet" type="button" data-i18n="clear" disabled></button></div>
 <div id="toastHost"></div>
 <div class="workspace-layout">
 <section id="photosPage" class="workspace app-mobile-page is-mobile-active" aria-labelledby="photosHeading">
-<div class="section-header"><div><h2 id="photosHeading" data-i18n="photos"></h2><p id="photosHint" class="muted" data-i18n="photosHint" hidden></p></div><button id="addButton" class="button primary" type="button" data-i18n="add"></button></div>
+<div class="section-header"><div><h2 id="photosHeading" data-i18n="photos"></h2></div><button id="addButton" class="button primary" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add"></span></button></div>
 <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
 <input id="folderInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" webkitdirectory multiple hidden>
 <input id="fileFallbackInput" type="file" multiple hidden>
-<div id="dropZone" class="drop-zone"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="5"/><circle cx="18" cy="19" r="3"/><path d="m9 33 11-10 8 7 5-5 7 8"/></svg><strong data-i18n="dropTitle"></strong><span class="muted" data-i18n="formats"></span><button class="button" id="folderButton" type="button" data-i18n="folder"></button></div>
-<button type="button" id="fileFallbackButton" class="file-fallback-button" data-i18n="fileFallback">Choose from files</button>
+<div id="dropZone" class="drop-zone"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="5"/><circle cx="18" cy="19" r="3"/><path d="m9 33 11-10 8 7 5-5 7 8"/></svg><strong data-i18n="dropTitle"></strong><span class="muted" data-i18n="formats"></span></div>
+<details id="pickerOptions" class="picker-options"><summary data-i18n="otherImport"></summary>
+<div class="picker-methods"><button class="text-action" id="folderButton" type="button" data-i18n="folder"></button>
+<div class="picker-recovery"><span data-i18n="fallbackHint"></span> <button type="button" id="fileFallbackButton" class="text-action" data-i18n="fileFallback">Choose from files</button></div></div></details>
 <div id="loadProgress" class="progress-box" hidden><div class="progress-line"><span id="loadStatus" role="status" aria-live="polite"></span><button id="cancelLoadButton" class="button quiet" type="button" data-i18n="cancel"></button></div><progress id="loadMeter" max="1" value="0"></progress></div>
-<div id="groupTools" class="group-tools" hidden>
-<div class="group-toolbar"><label><span data-i18n="groupView"></span><select id="groupFilter"></select></label><button id="organizeButton" class="button quiet" type="button" data-i18n="organize"></button><button id="analyzeButton" class="button quiet" type="button" data-i18n="analyze"></button></div>
-<p class="muted" data-i18n="groupNote"></p><div id="groupSummary" class="muted"></div><p id="groupThumbnailHint" class="muted" data-i18n="groupThumbnailHint"></p><div id="groupList" class="group-list" aria-describedby="groupThumbnailHint"></div><p id="qualitySummary" class="quality-summary"></p>
-<div id="groupToastHost"></div><div id="analysisProgress" class="progress-box" hidden><div class="progress-line"><span id="analysisStatus" role="status" aria-live="polite"></span><button id="cancelAnalysisButton" class="button quiet" type="button" data-i18n="cancel"></button></div><progress id="analysisMeter" value="0" max="1"></progress></div>
-<p id="analysisResult" class="muted" role="status" aria-live="polite"></p><button id="regroupButton" class="button quiet" type="button" data-i18n="regroup"></button></div>
-<section id="similarityTools" class="similarity-tools" hidden aria-labelledby="similarityTitle"><h3 id="similarityTitle" data-i18n="similarityTitle"></h3><p class="muted" data-i18n="similarityNote"></p><p id="similarityLimit" class="muted"></p><p id="similarityScopeSummary" class="muted" hidden></p><div class="similarity-scope-actions"><button id="findSimilarButton" class="button" type="button" data-i18n="similarityFind" aria-describedby="similarityLimit similarityMessage"></button><button id="chooseSimilarityGroupsButton" class="button quiet" type="button" data-i18n="similarityChooseGroups" aria-describedby="similarityLimit similarityMessage"></button></div><div id="similarityProgress" class="progress-box" hidden><div class="progress-line"><span id="similarityStatus" role="status" aria-live="polite"></span><button id="cancelSimilarityButton" class="button quiet" type="button" data-i18n="cancel"></button></div><progress id="similarityMeter" max="1" value="0"></progress></div><p id="similarityMessage" role="status" aria-live="polite"></p><div id="similarityResults"></div><button id="dismissSimilarityButton" class="button quiet" type="button" data-i18n="similarityDismiss"></button></section>
-<div id="photoGrid" class="photo-grid"></div>
 <details id="errorsPanel" class="errors" hidden><summary id="errorsSummary"></summary><ul id="errorList"></ul><button id="retryButton" class="button" type="button" data-i18n="retry"></button></details>
+<div id="groupTools" class="group-tools" hidden>
+<div class="group-toolbar"><label><span data-i18n="groupView"></span><select id="groupFilter"></select></label><button id="organizeButton" class="button quiet" type="button" data-i18n="organize"></button></div>
+<details id="groupBreakdown" class="photo-disclosure"><summary><span data-i18n="groupDetails"></span><span id="groupSummary" class="muted"></span></summary>
+<div class="disclosure-body"><p id="groupThumbnailHint" class="muted" data-i18n="groupThumbnailHint"></p><div id="groupList" class="group-list" aria-describedby="groupThumbnailHint"></div><p id="qualitySummary" class="quality-summary"></p>
+<div class="group-actions"><button id="analyzeButton" class="button quiet" type="button" data-i18n="analyze"></button><button id="regroupButton" class="button quiet" type="button" data-i18n="regroup"></button></div></div></details>
+<div id="groupToastHost"></div><div id="analysisProgress" class="progress-box" hidden><div class="progress-line"><span id="analysisStatus" role="status" aria-live="polite"></span><button id="cancelAnalysisButton" class="button quiet" type="button" data-i18n="cancel"></button></div><progress id="analysisMeter" value="0" max="1"></progress></div>
+<p id="analysisResult" class="muted" role="status" aria-live="polite"></p></div>
+<details id="similarityTools" class="similarity-tools photo-disclosure" hidden><summary id="similarityTitle" data-i18n="similarityTitle"></summary><div class="disclosure-body"><p class="muted" data-i18n="similarityNote"></p><p id="similarityLimit" class="muted"></p><p id="similarityScopeSummary" class="muted" hidden></p><div class="similarity-scope-actions"><button id="findSimilarButton" class="button" type="button" data-i18n="similarityFind" aria-describedby="similarityLimit similarityMessage"></button><button id="chooseSimilarityGroupsButton" class="button quiet" type="button" data-i18n="similarityChooseGroups" aria-describedby="similarityLimit similarityMessage"></button></div><div id="similarityProgress" class="progress-box" hidden><div class="progress-line"><span id="similarityStatus" role="status" aria-live="polite"></span><button id="cancelSimilarityButton" class="button quiet" type="button" data-i18n="cancel"></button></div><progress id="similarityMeter" max="1" value="0"></progress></div><p id="similarityMessage" role="status" aria-live="polite"></p><div id="similarityResults"></div><button id="dismissSimilarityButton" class="button quiet" type="button" data-i18n="similarityDismiss"></button></div></details>
+<div id="photoGrid" class="photo-grid"></div>
+
 </section>
 <div class="review-column">
 <section id="comparePage" class="workspace app-mobile-page" aria-labelledby="compareHeading">
@@ -683,7 +726,7 @@
     </div>
   </dialog>
 
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle"></h2><button class="dialog-close" id="closeHelpButton" type="button" data-i18n-aria-label="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body"><!-- APP:HELP:BEGIN --><h3 data-i18n="helpBasicsTitle"></h3><ol><li data-i18n="helpStep1"></li><li data-i18n="helpStep2"></li><li data-i18n="helpStep3"></li></ol><div class="desktop-help"><h3 data-i18n="helpCompareTitle"></h3><p data-i18n="helpCompare"></p><p data-i18n="helpImageKeyboard"></p></div><h3 data-i18n="helpAidsTitle"></h3><ul><li><span data-i18n="helpGroups"></span> <span data-i18n="helpQuality"></span></li><li data-i18n="helpReview"></li><li data-i18n="helpSimilarity"></li><li data-i18n="helpFaces"></li></ul><h3 data-i18n="helpSaveTitle"></h3><p data-i18n="helpZipBatches"></p><p data-i18n="helpZipRead"></p><p data-i18n="helpSelectionList"></p><h3 data-i18n="helpPrivacyTitle"></h3><p data-i18n="helpPrivacy"></p><p class="dialog-note" data-i18n="metadataNote"></p><p data-i18n="helpSession"></p><h3 data-i18n="helpLimitsTitle"></h3><p data-i18n="helpLimits"></p><details id="modelLicenses"><summary data-i18n="modelLicenses"></summary><p id="modelLicenseStatus" role="status" aria-live="polite" hidden></p><button id="retryModelLicensesButton" class="button" type="button" data-i18n="licenseRetry" hidden></button><pre id="modelLicenseText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px"></pre></details>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle"></h2><button class="dialog-close" id="closeHelpButton" type="button" data-i18n-aria-label="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body"><!-- APP:HELP:BEGIN --><h3 data-i18n="helpBasicsTitle"></h3><ol><li><span data-i18n="helpStep1"></span> <span data-i18n="helpPicker"></span></li><li data-i18n="helpStep2"></li><li data-i18n="helpStep3"></li></ol><div class="desktop-help"><h3 data-i18n="helpCompareTitle"></h3><p data-i18n="helpCompare"></p><p data-i18n="helpImageKeyboard"></p></div><h3 data-i18n="helpAidsTitle"></h3><ul><li><span data-i18n="helpGroups"></span> <span data-i18n="groupNote"></span> <span data-i18n="helpQuality"></span></li><li data-i18n="helpReview"></li><li data-i18n="helpSimilarity"></li><li data-i18n="helpFaces"></li></ul><h3 data-i18n="helpSaveTitle"></h3><p data-i18n="helpZipBatches"></p><p data-i18n="helpZipRead"></p><p data-i18n="helpSelectionList"></p><h3 data-i18n="helpPrivacyTitle"></h3><p data-i18n="helpPrivacy"></p><p class="dialog-note" data-i18n="metadataNote"></p><p data-i18n="helpSession"></p><h3 data-i18n="helpLimitsTitle"></h3><p data-i18n="helpLimits"></p><details id="modelLicenses"><summary data-i18n="modelLicenses"></summary><p id="modelLicenseStatus" role="status" aria-live="polite" hidden></p><button id="retryModelLicensesButton" class="button" type="button" data-i18n="licenseRetry" hidden></button><pre id="modelLicenseText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px"></pre></details>
         <details id="appInfo" class="build-details">
           <summary>
             <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
