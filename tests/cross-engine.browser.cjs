@@ -462,7 +462,10 @@ async function groupThumbnails(run) {
       await page.setViewportSize({width,height:width===1360?900:480});
       if(width<600)await page.locator('[data-mobile-key="photos"]').click();
       await page.locator('#groupList').scrollIntoViewIfNeeded();
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Group thumbnails must not cause page overflow');
+      // The selected group has a long status label (manual, reviewed, and kept count).
+      // Check the full page: WebKit can leak native select text outside a perfectly sized control.
+      const sheetWidth=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:innerWidth}));
+      assert(sheetWidth.page<=sheetWidth.viewport,`${language} group filter and thumbnails: ${sheetWidth.page}px page exceeds ${sheetWidth.viewport}px viewport`);
       assert(await page.locator('.group-chip').evaluateAll(nodes=>nodes.every(node=>node.scrollWidth<=node.clientWidth+1)),'Group labels fit their controls');
       const image=page.locator(thumb('g-p1'));await image.scrollIntoViewIfNeeded();await image.evaluate(async image=>{if(!image.complete)await new Promise(resolve=>image.addEventListener('load',resolve,{once:true}));});
       assert(await image.evaluate(image=>image.naturalWidth>0&&image.getBoundingClientRect().width===48&&image.getBoundingClientRect().height===40));
