@@ -197,6 +197,7 @@
     document.querySelectorAll('[data-i18n-aria-label]').forEach(node=>node.setAttribute('aria-label',translate(node.dataset.i18nAriaLabel)));
     $('#languageButton').textContent=language==='ja'?'EN':'JA';
     $('#languageButton').setAttribute('aria-label',language==='ja'?'英語に切り替え':'Switch to Japanese');
+        $('#languageButton').title = $('#languageButton').getAttribute('aria-label');
     const exportMessage = $('#exportResult').dataset.messageKey;
     if(state.exportFailure)$('#exportResult').textContent=zipFailureMessage(state.exportFailure);else if(exportMessage)$('#exportResult').textContent=translate(exportMessage);
     if($('#appToast').classList.contains('show')&&!$('#appToastAction').hidden){$('#appToastMessage').textContent=translate($('#appToast').dataset.messageKey||'selectionChanged');$('#appToastAction').textContent=translate('undo');}
