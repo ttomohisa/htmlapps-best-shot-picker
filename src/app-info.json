@@ -1,0 +1,25 @@
+{
+  "license": "MIT License",
+  "licenseHeading": "MIT License",
+  "copyright": "Copyright (c) 2026 ttomohisa",
+  "repository": "",
+  "includeNotices": true,
+  "bundled": [
+    {
+      "name": "@tensorflow/tfjs 4.22.0 (Apache-2.0) / LICENSE.TensorFlow.js.txt / LICENSE.Apache-2.0.txt",
+      "file": "licenses/bundled/tfjs-4.22.0.txt",
+      "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+    }
+  ],
+  "sources": [
+    {
+      "component": "@tensorflow/tfjs 4.22.0",
+      "sha256": "56505c191e24116787477b3bb5bb1cc0cf1c2bdce8112b9c402a8a2d31cf2f00"
+    },
+    {
+      "component": "@tensorflow/tfjs 4.22.0 (Apache-2.0)",
+      "url": "https://raw.githubusercontent.com/tensorflow/tfjs/tfjs-v4.22.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ]
+}

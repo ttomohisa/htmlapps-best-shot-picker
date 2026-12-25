@@ -30,7 +30,7 @@ async function readZip(file){const bytes=await fs.readFile(file);let offset=0;co
   assert.match(await page.locator('footer a').getAttribute('href'),/ttomohisa\/htmlapps-best-shot-picker$/);
   assert(await page.locator('footer').isVisible());
   await page.locator('#helpButton').click();
-  assert.equal(await page.locator('#appInfo summary').textContent().then(s=>s.trim()),'App info');
+  assert.equal(await page.locator('#appInfo summary').textContent().then(s=>s.trim()),'About this app');
   await page.locator('#appInfo summary').click();
   assert.equal(await page.locator('#buildVersion').textContent(),version);
   assert.equal(await page.locator('#builtAt').textContent(),await page.evaluate(()=>new Date(StandaloneAssets.manifest.generatedAtUtc).toISOString().slice(0,16).replace('T',' ')+' UTC'));

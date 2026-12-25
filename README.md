@@ -100,3 +100,7 @@ The included GitHub Pages workflow rebuilds and publishes `main` automatically. 
 ## License and dependencies
 
 The app is [MIT-licensed](LICENSE). Embedded TensorFlow.js, MobileNet, and MediaPipe face-detection components use Apache-2.0 licenses with preserved notices. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); bundled notices are also available in the app's help.
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.

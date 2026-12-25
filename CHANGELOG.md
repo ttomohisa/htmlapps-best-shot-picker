@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.1.0
 
 - Link A/B zoom positions by relative area, also when switching A/B on a phone. Pin A while browsing B, or explicitly swap B into the reference slot. Neither action changes Keep.

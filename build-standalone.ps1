@@ -505,6 +505,7 @@ $manifest = [ordered]@{
 
 Write-Step "Generating standalone HTML"
 $template = [System.IO.File]::ReadAllText($TemplatePath, [System.Text.Encoding]::UTF8)
+$template = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $template -Timestamp $manifest.generatedAtUtc
 $assetBundleJson = ConvertTo-SafeJson $assetBundle 50
 $coreSource = [System.IO.File]::ReadAllText((Join-Path $Root "src/core.js"), [System.Text.Encoding]::UTF8)
 $groupingSource = [System.IO.File]::ReadAllText((Join-Path $Root "src/grouping.js"), [System.Text.Encoding]::UTF8)
