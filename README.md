@@ -104,3 +104,7 @@ The app is [MIT-licensed](LICENSE). Embedded TensorFlow.js, MobileNet, and Media
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
+
+## v1.1.1
+
+Skip empty files before the photo queue and explain how to choose another photo. Keep other selected photos.

@@ -23,6 +23,8 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       with:
+        # The public browser checks rebuild this exact SHA, including About's source links.
+        ref: ${{ github.event.pull_request.head.sha }}
         persist-credentials: false
     - name: Setup Node.js
       uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38

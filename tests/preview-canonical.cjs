@@ -36,19 +36,30 @@ async function readCanonicalPreviewHtml(root) {
 }
 
 /* The embedded build manifest includes a wall-clock generatedAtUtc timestamp.
- * Normalize ONLY that validated field, keeping every other byte in the digest.
+ * Normalize that field and its corresponding About label. Keep the PR revision,
+ * source links and all other bytes in the digest.
  */
 function previewBuildDigest(bytes) {
   const input = Buffer.from(bytes).toString('utf8');
-  let timestamps = 0;
-  const comparable = input.replace(
+  let timestamps = 0, displayed;
+  let comparable = input.replace(
     /("generatedAtUtc"\s*:\s*")\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+(?:Z|[+-]\d{2}:\d{2})(")/g,
     (_match, before, after) => {
       timestamps++;
+      const date = new Date(_match.slice(before.length, -after.length));
+      assert.ok(Number.isFinite(date.getTime()), 'Expected a valid build time');
+      displayed = date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
       return before + '<build-time>' + after;
     }
   );
   assert.equal(timestamps, 1, 'Exactly one valid generatedAtUtc is expected in the canonical HTML');
+  const about = /(<div data-bk-info\b[^>\r\n]*?\bdata-built=")([^"]*)(")/g;
+  const fields = [...comparable.matchAll(about)];
+  if (fields.length) {
+    assert.equal(fields.length, 1, 'Expected a single About build time');
+    assert.equal(fields[0][2], displayed, 'About build time must match the manifest');
+    comparable = comparable.replace(about, '$1<build-time>$3');
+  }
   return crypto.createHash('sha256').update(comparable, 'utf8').digest('hex');
 }
 module.exports = { readCanonicalPreviewHtml, previewBuildDigest };
