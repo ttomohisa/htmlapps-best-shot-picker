@@ -48,7 +48,7 @@ On Windows, download or clone this repository and run `build-standalone.bat`. It
 
 1. **Add photos.** Select photos, or drop them on a computer. If the phone picker cannot read an original, save it to your device and use **⋯** next to **Add photos**, then **Choose from files**. The same menu offers folder import where supported. Adding more preserves your choices.
 2. **Compare.** Open a photo or choose A and B. On a phone, switch with A / B. Use **Organize** to adjust groups.
-3. **Keep favorites.** Select as many as you want. Undo reverses the latest change. **Next unreviewed group** only moves; **Mark reviewed and next** records completion.
+3. **Keep favorites.** Select as many as you want. Undo reverses the latest change. **Next unreviewed group** only moves. **Mark reviewed and next** records completion. New photos stay out of reviewed groups, even when they match.
 4. **Save.** Review your choices, edit the ZIP name, and save. Open the downloaded ZIP before leaving the page.
 
 ### Saving options
@@ -85,7 +85,7 @@ The included GitHub Pages workflow rebuilds and publishes `main` automatically. 
 
 - Photos and models are processed locally. No image uploads, analytics, or remote AI calls; runtime connections are blocked by CSP.
 - ZIPs preserve original bytes, including **EXIF, GPS location, and other metadata**. Check them before sharing. Original files are never overwritten or deleted.
-- **A work memo is optional.** In **Save → Work memo**, record your choices before closing. At the same address in the same browser, add the original files again and apply the memo. Keep marks are added to uniquely matching files; Reviewed marks are added only to groups with exactly the same members. Existing marks stay in place. File order and names can change, but edited files and identical copies cannot be safely matched.
+- **A work memo is optional.** In **Save → Work memo**, record your choices before closing. Reopen the same address in the same browser, add the originals and select **Apply memo**. Only unique file matches receive Keep marks. Reviewed groups must have exactly the same members. Use **Undo** right after applying to remove only the newly added marks. Existing marks and the saved memo stay intact. File order and names can change, but edited files and identical copies cannot be safely matched.
 - The memo holds matching keys and marks, not photos, filenames, paths or EXIF fields. Start over clears the screen, not the memo. Use **Delete memo** on a shared device. Browser data removal or private browsing may erase it. Nothing is saved automatically except the language preference.
 
 ## Limitations

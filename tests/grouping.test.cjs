@@ -15,6 +15,23 @@ test('merge Undo restores original group order',()=>{const initial=['a','b','c']
 
 test('reviewing a pending group locks its membership for later analysis',async()=>{const pending=[{id:'g-a',ids:['a'],manual:false,reviewed:false,pending:true}];const reviewed=G.editGroups(pending,{type:'review',sourceId:'g-a'}).groups;const grouped=await G.groupPhotos([photo('a'),photo('b')],{previousGroups:reviewed.filter(g=>!g.pending||g.manual)});assert.equal(grouped.length,2);assert.equal(grouped[0].reviewed,true);assert.equal(grouped[0].manual,true);});
 
+test('reviewed automatic groups keep their members while new matches remain unreviewed', async () => {
+  const photos = [photo('a', {kept:true}), photo('b'), photo('c'), photo('d')];
+  const initial = await G.groupPhotos(photos.slice(0, 2));
+  const review = {type:'review', sourceId:'g-a'};
+  const previousGroups = G.editGroups(initial, review).groups;
+  assert.equal(previousGroups[0].manual, false);
+  const grouped = await G.groupPhotos(photos, {previousGroups});
+  assert.deepEqual(grouped, [
+    {id:'g-a', ids:['a','b'], manual:false, reviewed:true},
+    {id:'g-c', ids:['c','d'], manual:false, reviewed:false}
+  ]);
+  assert.deepEqual(previousGroups, [grouped[0]]);
+  const reopened = G.editGroups(previousGroups, review).groups;
+  assert.deepEqual(await G.groupPhotos(photos, {previousGroups:reopened}), await G.groupPhotos(photos));
+  assert.deepEqual(photos.filter(p=>p.kept).map(p=>p.id), ['a']);
+});
+
 test('malformed visual features abstain symmetrically instead of throwing or joining', () => {
   const base = photo('base', { time: 0 });
   const invalid = [

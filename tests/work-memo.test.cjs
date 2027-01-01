@@ -24,6 +24,14 @@ test('reordered new session ids match whole reviewed sets, merging only positive
  assert.deepEqual(plan.keepIds,[y.id]);assert.deepEqual(plan.reviewIds,['different']);assert.equal(plan.matched,3);assert.equal(plan.missing+plan.ambiguous+plan.extra+plan.skippedGroups,0);
  assert(!y.kept&&!groups[0].reviewed && z.kept && groups[1].reviewed);
 });
+test('the memo plan lists only new marks without counting existing reviews as mismatches',()=>{
+ const a=photo(1,1,true),b=photo(2,2,true);
+ const memo=Core.makeWorkMemo([a,b],[group('g',[a],true),group('h',[b],true)]);
+ const x=photo(3,1,true),y=photo(4,2);
+ const plan=Core.planWorkMemo(memo,[x,y],[group('already',[x],true),group('new',[y])]);
+ assert.deepEqual(plan,{keepIds:[y.id],reviewIds:['new'],matched:2,missing:0,ambiguous:0,extra:0,skippedGroups:0});
+ assert.equal(y.kept,false);
+});
 test('missing, changed, new and byte-identical copies cannot transfer a choice to a lookalike or partial group',()=>{
  const a=photo(1,1,true),b=photo(2,2,true),d=photo(3,2,false),c=photo(4,3,true);
  const memo=Core.makeWorkMemo([a,b,d,c],[group('g',[a,c],true),group('dups',[b,d],true)]);

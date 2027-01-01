@@ -35,8 +35,23 @@ async function groupPhotos(photos,{previousGroups=[],reset=false,signal,onProgre
  const assigned=new Set(groups.flatMap(g=>g.ids));let pairs=0,processed=assigned.size;
  const check=()=>{if(signal?.aborted)throw new DOMException('Cancelled','AbortError');};
  for(const photo of photos){check();if(assigned.has(photo.id))continue;let destination=null;
-  for(const group of groups){if(group.manual)continue;let match=true;for(const id of group.ids){check();if(++pairs%200===0){onProgress?.({processed,total:photos.length,pairs});await new Promise(resolve=>setTimeout(resolve,0));check();}if(!pairDecision(photo,byId.get(id)).match){match=false;break;}}if(match){destination=group;break;}}
-  if(destination){destination.ids.push(photo.id);destination.reviewed=false;}else groups.push({id:`g-${photo.id}`,ids:[photo.id],manual:false,reviewed:false});
+  for(const group of groups){
+   // A review covers exactly the photos seen, including when restored from a memo.
+   if(group.manual||group.reviewed)continue;
+   let match=true;
+   for(const id of group.ids){
+    check();
+    if(++pairs%200===0){
+     onProgress?.({processed,total:photos.length,pairs});
+     await new Promise(resolve=>setTimeout(resolve,0));
+     check();
+    }
+    if(!pairDecision(photo,byId.get(id)).match){match=false;break;}
+   }
+   if(match){destination=group;break;}
+  }
+  if(destination)destination.ids.push(photo.id);
+  else groups.push({id:`g-${photo.id}`,ids:[photo.id],manual:false,reviewed:false});
   assigned.add(photo.id);processed++;onProgress?.({processed,total:photos.length,pairs});
  }
  check();validate(groups,photos.map(p=>p.id));return groups;

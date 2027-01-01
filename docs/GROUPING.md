@@ -18,7 +18,7 @@ Browser-oriented pixels are sampled on a white analysis background at 9×8. A ho
 
 `CONFIG` defines the version and thresholds. Comparable capture times must be within 6 seconds; that path permits Hamming distance ≤6, RGB mean absolute difference ≤15, and relative aspect difference ≤0.025. Without comparable capture time the limits tighten to 1, 3, and 0.005. Both paths require luminance standard deviation ≥12. These are conservative development settings, not calibrated real-world accuracy claims.
 
-Every pair in an automatic group must pass. A new photo joins at most one eligible automatic group; it never merges two existing groups. Manual groups are excluded from automatic insertion. Explicit regrouping can reset manual groups after confirmation and never changes Keep flags.
+Every pair in an automatic group must pass. A new photo joins at most one automatic, unreviewed group. It never merges two existing groups. Manual and reviewed groups keep their members even if an exact copy arrives. This also protects reviews applied from a work memo. Clearing the review makes an analyzed automatic group eligible for later additions again. Reviewing a pending group still makes it manual. Explicit regrouping resets manual groups and reviews after confirmation and preserves Keep flags.
 
 ## Evaluation and release gate
 
