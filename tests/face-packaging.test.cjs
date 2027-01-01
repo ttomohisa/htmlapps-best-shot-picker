@@ -25,7 +25,7 @@ test('builder reads bounded face manifest and counted sources without research o
 test('canonical build embeds exact face assets once and rejects damaged or missing local bytes',{skip:process.env.BSP_PACKAGING_BUILD_TESTS!=='1',timeout:240000},()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'bsp-face-packaging-'));
  try{
-  for(const name of ['src','scripts','assets','app.config.json','dependencies.json','dependencies.lock.json','build-standalone.ps1'])fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
+  for(const name of ['src','scripts','assets','licenses','LICENSE','THIRD_PARTY_NOTICES.md','app.config.json','dependencies.json','dependencies.lock.json','build-standalone.ps1'])fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
   const archive=['.cache/-tensorflow-tfjs-4.22.0/package.tgz','.cache/embedding-tfjs/tfjs-4.22.0.tgz'].map(p=>path.join(root,p)).find(p=>fs.existsSync(p));assert(archive);
   const cache=path.join(temp,'.cache/-tensorflow-tfjs-4.22.0');fs.mkdirSync(cache,{recursive:true});fs.copyFileSync(archive,path.join(cache,'package.tgz'));
   const run=(file,...args)=>spawnSync(process.env.PWSH||'pwsh',['-NoLogo','-NoProfile','-File',path.join(temp,file),...args],{cwd:temp,encoding:'utf8',timeout:60000});

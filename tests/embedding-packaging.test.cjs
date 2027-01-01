@@ -42,7 +42,7 @@ test('builder embeds worker as data and includes counted client/similarity place
 test('canonical build embeds exact lazy assets and refuses corrupted or absent local bytes',{skip:process.env.BSP_PACKAGING_BUILD_TESTS!=='1',timeout:240000},()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'bsp-packaging-'));
  try{
-  for(const name of ['src','scripts','assets','app.config.json','dependencies.json','dependencies.lock.json','build-standalone.ps1'])fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
+  for(const name of ['src','scripts','assets','licenses','LICENSE','THIRD_PARTY_NOTICES.md','app.config.json','dependencies.json','dependencies.lock.json','build-standalone.ps1'])fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
   const archiveCandidates=['.cache/-tensorflow-tfjs-4.22.0/package.tgz','.cache/embedding-tfjs/tfjs-4.22.0.tgz'];
   const archive=archiveCandidates.map(p=>path.join(root,p)).find(p=>fs.existsSync(p));assert(archive,'first cache the reviewed npm tarball for offline packaging tests');
   const cached=path.join(temp,'.cache/-tensorflow-tfjs-4.22.0');fs.mkdirSync(cached,{recursive:true});fs.copyFileSync(archive,path.join(cached,'package.tgz'));
