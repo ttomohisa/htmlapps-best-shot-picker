@@ -393,9 +393,18 @@ async function reviewNavigation(run) {
   assert.equal(await page.locator('.photo-card.kept').count(),1,'Review leaves Keep untouched');
   await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await idle(page,4);
   assert.match(await page.locator('#reviewProgress').textContent(),/All groups reviewed/,'Ordinary reanalysis preserves reviewed state');
+  // Even an exact copy needs review. The completed pair and its Keep stay intact.
+  await page.locator('#fileInput').setInputFiles([{...files[0],name:'later-copy.png'}]);
+  await idle(page,5);
+  assert.match(await page.locator('#reviewProgress').textContent(),/3 \/ 4/);
+  assert.match(await page.locator('.group-chip[data-group-id="g-p1"]').textContent(),/2 photos.*1 kept.*Reviewed/);
+  assert.equal(await page.locator('#selectA option').count(),2);
+  assert(await page.locator('#nextUnreviewedButton').isEnabled());
+  assert.doesNotMatch(await page.locator('.group-chip[data-group-id="g-p5"]').textContent(),/Reviewed/);
   await originals(page,[files[0]],'review-original');
-  await openDisclosure(page,'#groupBreakdown');await page.locator('#regroupButton').click();await page.locator('#appConfirmOk').click();await idle(page,4);
+  await openDisclosure(page,'#groupBreakdown');await page.locator('#regroupButton').click();await page.locator('#appConfirmOk').click();await idle(page,5);
   assert.match(await page.locator('#reviewProgress').textContent(),/0 \/ 3/);
+  assert.equal(await page.locator('#selectA option').count(),3);
   await page.evaluate(()=>{window.__reviewHeld=[];const digest=crypto.subtle.digest.bind(crypto.subtle);crypto.subtle.digest=(...args)=>digest(...args).then(value=>window.__reviewHold?new Promise(resolve=>window.__reviewHeld.push(()=>resolve(value))):value);window.__reviewHold=true;});
   await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await page.waitForFunction(()=>window.__reviewHeld.length>0);
   assert(await page.locator('#nextUnreviewedButton').isDisabled());assert(await page.locator('#reviewAndNextButton').isDisabled());
@@ -404,7 +413,7 @@ async function reviewNavigation(run) {
   assert(await page.locator('#reviewAndNextButton').isEnabled());
   await page.evaluate(()=>{window.__reviewHold=false;window.__reviewHeld.splice(0).forEach(release=>release());});
   await page.locator('#analysisProgress').waitFor({state:'hidden'});
-  await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await idle(page,4);
+  await openDisclosure(page,'#groupBreakdown');await page.locator('#analyzeButton').click();await idle(page,5);
   await page.setViewportSize({width:320,height:480});await page.locator('[data-mobile-key="compare"]').click();await page.locator('#languageButton').click();
   assert.match(await page.locator('#nextUnreviewedButton').textContent(),/未確認/);assert.match(await page.locator('#reviewAndNextButton').textContent(),/確認済み/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Narrow Japanese review controls do not overflow');

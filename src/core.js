@@ -810,27 +810,29 @@
     const byKey = new Map(), byId = new Map(), counts = new Map();
     for (const p of photos) { if (!byKey.has(p.key)) byKey.set(p.key, []); byKey.get(p.key).push(p); byId.set(p.id, p); }
     for (const [key] of memo.photos) counts.set(key, (counts.get(key) || 0) + 1);
+    // Only newly added marks belong in the confirmation counts and the Undo action.
     const keepIds = [], reviewIds = [], matchedKeys = new Set();
-    let missing = 0, ambiguous = 0;
+    let missing = 0, ambiguous = 0, skippedGroups = 0;
     for (const [key, keep] of memo.photos) {
       const current = byKey.get(key);
       if (!current) { missing++; continue; }
       if (counts.get(key) !== 1 || current.length !== 1) { ambiguous++; continue; }
       matchedKeys.add(key);
-      if (keep) keepIds.push(current[0].id);
+      if (keep && !current[0].kept) keepIds.push(current[0].id);
     }
     // Equal contents occurring twice cannot tell us which occurrence the user marked.
     const groupByMembers = new Map();
     for (const g of groups) {
       const keys = g.ids.map(id => byId.get(id)?.key);
-      if (!g.pending && keys.length && keys.every(k => matchedKeys.has(k))) groupByMembers.set(keys.sort().join(','), g.id);
+      if (!g.pending && keys.length && keys.every(k => matchedKeys.has(k))) groupByMembers.set(keys.sort().join(','), g);
     }
     for (const rows of memo.reviewed) {
-      const keys = rows.map(i => memo.photos[i][0]), id = groupByMembers.get(keys.sort().join(','));
-      if (id !== undefined) reviewIds.push(id);
+      const keys = rows.map(i => memo.photos[i][0]), group = groupByMembers.get(keys.sort().join(','));
+      if (!group) skippedGroups++;
+      else if (!group.reviewed) reviewIds.push(group.id);
     }
     return {keepIds, reviewIds, matched:matchedKeys.size, missing, ambiguous,
-      extra:photos.filter(p => !counts.has(p.key)).length, skippedGroups:memo.reviewed.length-reviewIds.length};
+      extra:photos.filter(p => !counts.has(p.key)).length, skippedGroups};
   }
 
   const api = Object.freeze({ workMemoKey, makeWorkMemo, parseWorkMemo, planWorkMemo, sanitizeFilename, zipFilename, zipBatchFilename, selectionListFilename, uniqueNames, planZipBatches, createSelectionList, serializeSelectionList, createZipBatch, createZip, inspectImageHeader, findExactDuplicates });

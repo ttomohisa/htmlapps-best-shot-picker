@@ -1,13 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Undo all Keep and Reviewed marks added by a work memo in one step. Existing marks and the saved memo stay intact.
+- Keep reviewed groups together when adding photos. Even an identical copy stays available for review separately.
+
 ## 1.1.1 - 2026-12-26
 
 - Skip empty files before the photo queue and explain how to choose another photo. Keep other selected photos.
-
-## Unreleased
-
-- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
-- Add a version-only copy action with a manual fallback when clipboard access is denied.
+- Include the full license text and source link in Help. Add a button to copy version information, with a manual fallback when clipboard access is denied.
 
 ## 1.1.0
 

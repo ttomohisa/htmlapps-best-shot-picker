@@ -15,8 +15,8 @@
       buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'ライセンス',builtAt:'生成日時',lead:'似た写真を見比べて、残したい写真だけをZIPに保存できます。',localBadge:'完全ローカル処理',photos:'写真',photosHint:'写真を開くと、大きく確認できます。',add:'写真を追加',fileFallback:'ファイルから選択',clear:'最初から',dropTitle:'ここに写真をドロップ',formats:'JPEG・PNG・静止画WebP',folder:'フォルダーを選択',compare:'比較',compareHint:'AとBの写真を選んで、細部を確認。',compareEmpty:'写真を追加すると比較できます。',activePhoto:'操作する比較写真',zoom:'拡大',fit:'全体',previous:'前へ',next:'次へ',enlarge:'大きく見る',keyboardHint:'← → 操作中の写真を移動・Enter 残す／解除・Esc 閉じる',save:'保存',saveEmpty:'残す写真を選んでください。',outputFilename:'ZIPファイル名',metadataNote:'元ファイルのまま保存するため、位置情報などのメタデータも残ります。共有前にご確認ください。',exportLimit:'1つのZIP、または小分けのZIPを保存できます。各ダウンロードの保存先を確認してから進んでください。',download:'元画像をZIPで保存',cancel:'中止',retry:'未完了の写真を再試行',navigation:'アプリ内の移動',keep:'残す',kept:'選択済み',unkeep:'解除',view:'写真を見る',undo:'元に戻す',selectionChanged:'選択を変更しました',selected:'枚選択',loaded:'枚',failed:'件未完了',loading:'写真を読み込み中',cancelled:'中止しました。読み込み済みの写真と選択は残っています。',readFinished:'写真を読み込みました。',unsupported:'JPEG・PNG・静止画WebPを選んでください。',invalid:'画像を読み込めませんでした。別のファイルでお試しください。',animated:'アニメーション画像には対応していません。',emptyFile:'空のファイルは追加できません。別の写真を選んでください。',largeImage:'安全な読み込み上限（1億画素・一辺32,768px）を超えています。',loadCancelled:'未読込です。再試行で続けられます。',exporting:'ZIPを作成中',exportDone:'ZIPを作成し、ダウンロードを開始しました。ブラウザーの保存状況をご確認ください。',exportFailed:'ZIPを作成できませんでした。選択は残っています。枚数を減らして再度保存してください。',zipLimit:'1つのZIPで扱える容量を超えています。選択枚数や容量を減らしてください。',exportCancelled:'ZIP作成を中止しました。選択は変更されていません。',clearTitle:'最初から始めますか？',clearMessage:'この画面の写真と選択をすべてクリアします。端末の元ファイルは変更しません。',clearAction:'最初から始める',confirmTitle:'確認',confirmAction:'続ける',close:'閉じる',helpTitle:'使い方と注意事項',helpBasicsTitle:'お気に入りを選ぶ',helpStep1:'JPEG・PNG・静止画WebPの写真を追加します。あとから追加しても選択は残ります。',helpStep2:'AとBの写真を見比べて「残す」を選びます。スマホではA／Bを切り替えます。',helpStep3:'「保存」で写真とファイル名を確認し、ZIPをダウンロードします。',helpCompareTitle:'拡大とキーボード',helpCompare:"「全体」または100%・200%・400%で確認できます。ページ上では←／→で写真移動、Enterで「残す／解除」、Escで閉じます。入力欄やボタンでは通常の操作が優先されます。",helpPrivacyTitle:'写真はブラウザーの中だけ',helpPrivacy:"写真はブラウザー内だけで処理し、送信しません。ZIPは元ファイルを変更・再圧縮せずに保存します。",helpLimitsTitle:'対応形式と制限',helpLimits:"JPEG・PNG・静止画WebPに対応。大容量の画像やZIPはメモリ不足になる場合があります。枚数や容量を減らしてください。自己展開版が開かない場合は通常版をご利用ください。",helpSessionTitle:'作業内容は一時的です',helpSession:"再読み込み・ページを閉じる・「最初から」で写真と選択は消え、復元できません。終了前に保存してください。"
     }
   };
-  Object.assign(translations.en,{"groupView": "Photo groups", "allPhotos": "All photos", "organize": "Organize", "analyze": "Analyze again", "groupNote": "Groups suggest photos to compare. They never choose what to keep. Similar photos may remain separate.", "automatic": "Automatic", "manual": "Manual", "single": "Single", "group": "Group", "reviewed": "Reviewed", "notReviewed": "Not reviewed", "identical": "Identical files", "pending": "Not analyzed", "checked": "Bytes checked", "uniqueSize": "No equal-size candidate", "skippedLarge": "Duplicate check skipped: over 64 MB", "unavailable": "Duplicate check unavailable", "analysisFailedFile": "Duplicate check failed; retry available", "captureOriginal": "EXIF capture", "captureDigitized": "EXIF digitized", "modified": "File modified", "unknownZone": "timezone unknown", "analyzing": "Analyzing", "hashing": "Checking original bytes", "comparing": "Comparing originals", "grouping": "Grouping similar photos", "analysisDone": "Analysis finished. Review groups before keeping photos.", "analysisCancelled": "Analysis cancelled. Photos, groups, and choices are unchanged. Analyze again to continue.", "analysisFailed": "Analysis failed. Your photos and choices are safe; try again.", "regroup": "Reset manual grouping and regroup", "regroupTitle": "Reset manual grouping?", "regroupMessage": "Rebuild all groups, including your manual changes. Kept photos and originals will not change. Cancelling analysis preserves the existing groups.", "groupChanged": "Groups updated", "duplicateWarning": "Your selection includes identical originals. All selected copies will be included with unique filenames.", "organizeHint": "Split one photo, move it to another group, or merge whole groups. These actions do not change Keep selections.", "sourceGroup": "Source group", "targetGroup": "Destination group", "photoToMove": "Photo to split or move", "splitPhoto": "Split into a single", "movePhoto": "Move photo", "mergeGroups": "Merge groups", "toggleReviewed": "Toggle reviewed", "helpGroups": "Use Organize to split, move or merge groups."});
-  Object.assign(translations.ja,{"groupView": "写真のグループ", "allPhotos": "すべての写真", "organize": "グループ整理", "analyze": "再解析", "groupNote": "比較する写真の候補をまとめます。残す写真は自動で選びません。似た写真も別の組に残ることがあります。", "automatic": "自動", "manual": "手動", "single": "単独", "group": "グループ", "reviewed": "確認済み", "notReviewed": "未確認", "identical": "同一バイト", "pending": "未解析", "checked": "バイト確認済み", "uniqueSize": "同サイズ候補なし", "skippedLarge": "重複確認を省略：64 MB超", "unavailable": "重複確認を利用できません", "analysisFailedFile": "重複確認失敗・再試行できます", "captureOriginal": "EXIF撮影日時", "captureDigitized": "EXIFデジタル化日時", "modified": "ファイル更新日時", "unknownZone": "タイムゾーン不明", "analyzing": "解析中", "hashing": "元ファイルを確認中", "comparing": "バイトを照合中", "grouping": "似た写真を整理中", "analysisDone": "解析が終わりました。グループを確認して、残す写真を選んでください。", "analysisCancelled": "解析を中止しました。写真、グループ、選択は変わりません。「再解析」で続けられます。", "analysisFailed": "解析できませんでした。写真と選択は残っています。もう一度お試しください。", "regroup": "手動の分類をリセットして再分類", "regroupTitle": "手動の分類をリセットしますか？", "regroupMessage": "手動で変更した組を含め、すべてのグループを作り直します。残す写真と原本は変わりません。解析を中止すると現在のグループが残ります。", "groupChanged": "グループを変更しました", "duplicateWarning": "同一内容の元ファイルが複数選択されています。選択したコピーはすべて別名でZIPに入ります。", "organizeHint": "写真を単独に分割、別グループへ移動、またはグループ同士を結合できます。「残す」の選択は変わりません。", "sourceGroup": "操作するグループ", "targetGroup": "移動・結合先のグループ", "photoToMove": "分割・移動する写真", "splitPhoto": "単独に分割", "movePhoto": "写真を移動", "mergeGroups": "グループを結合", "toggleReviewed": "確認済みを切り替え", "helpGroups": "「グループ整理」で分割・移動・結合できます。"});
+  Object.assign(translations.en,{"groupView": "Photo groups", "allPhotos": "All photos", "organize": "Organize", "analyze": "Analyze again", "groupNote": "Groups suggest photos to compare. They never choose what to keep. Similar photos may remain separate.", "automatic": "Automatic", "manual": "Manual", "single": "Single", "group": "Group", "reviewed": "Reviewed", "notReviewed": "Not reviewed", "identical": "Identical files", "pending": "Not analyzed", "checked": "Bytes checked", "uniqueSize": "No equal-size candidate", "skippedLarge": "Duplicate check skipped: over 64 MB", "unavailable": "Duplicate check unavailable", "analysisFailedFile": "Duplicate check failed; retry available", "captureOriginal": "EXIF capture", "captureDigitized": "EXIF digitized", "modified": "File modified", "unknownZone": "timezone unknown", "analyzing": "Analyzing", "hashing": "Checking original bytes", "comparing": "Comparing originals", "grouping": "Grouping similar photos", "analysisDone": "Analysis finished. Review groups before keeping photos.", "analysisCancelled": "Analysis cancelled. Photos, groups, and choices are unchanged. Analyze again to continue.", "analysisFailed": "Analysis failed. Your photos and choices are safe; try again.", "regroup": "Reset manual grouping and regroup", "regroupTitle": "Reset manual grouping?", "regroupMessage": "Rebuilding all groups clears manual grouping and review marks. Kept photos and originals will not change. Cancelling analysis preserves the existing groups.", "groupChanged": "Groups updated", "duplicateWarning": "Your selection includes identical originals. All selected copies will be included with unique filenames.", "organizeHint": "Split one photo, move it to another group, or merge whole groups. These actions do not change Keep selections.", "sourceGroup": "Source group", "targetGroup": "Destination group", "photoToMove": "Photo to split or move", "splitPhoto": "Split into a single", "movePhoto": "Move photo", "mergeGroups": "Merge groups", "toggleReviewed": "Toggle reviewed", "helpGroups": "Use Organize to split, move or merge groups."});
+  Object.assign(translations.ja,{"groupView": "写真のグループ", "allPhotos": "すべての写真", "organize": "グループ整理", "analyze": "再解析", "groupNote": "比較する写真の候補をまとめます。残す写真は自動で選びません。似た写真も別の組に残ることがあります。", "automatic": "自動", "manual": "手動", "single": "単独", "group": "グループ", "reviewed": "確認済み", "notReviewed": "未確認", "identical": "同一バイト", "pending": "未解析", "checked": "バイト確認済み", "uniqueSize": "同サイズ候補なし", "skippedLarge": "重複確認を省略：64 MB超", "unavailable": "重複確認を利用できません", "analysisFailedFile": "重複確認失敗・再試行できます", "captureOriginal": "EXIF撮影日時", "captureDigitized": "EXIFデジタル化日時", "modified": "ファイル更新日時", "unknownZone": "タイムゾーン不明", "analyzing": "解析中", "hashing": "元ファイルを確認中", "comparing": "バイトを照合中", "grouping": "似た写真を整理中", "analysisDone": "解析が終わりました。グループを確認して、残す写真を選んでください。", "analysisCancelled": "解析を中止しました。写真、グループ、選択は変わりません。「再解析」で続けられます。", "analysisFailed": "解析できませんでした。写真と選択は残っています。もう一度お試しください。", "regroup": "手動の分類をリセットして再分類", "regroupTitle": "手動の分類をリセットしますか？", "regroupMessage": "すべてのグループを作り直し、手動の分類と確認済みの印を解除します。残す写真と原本は変わりません。解析を中止すると現在のグループが残ります。", "groupChanged": "グループを変更しました", "duplicateWarning": "同一内容の元ファイルが複数選択されています。選択したコピーはすべて別名でZIPに入ります。", "organizeHint": "写真を単独に分割、別グループへ移動、またはグループ同士を結合できます。「残す」の選択は変わりません。", "sourceGroup": "操作するグループ", "targetGroup": "移動・結合先のグループ", "photoToMove": "分割・移動する写真", "splitPhoto": "単独に分割", "movePhoto": "写真を移動", "mergeGroups": "グループを結合", "toggleReviewed": "確認済みを切り替え", "helpGroups": "「グループ整理」で分割・移動・結合できます。"});
   Object.assign(translations.en,{optionalUnavailable:'This browser cannot run optional photo searches. You can still compare photos, choose Keep, and save originals.',licenseLoading:'Opening bundled license text…',licenseFailed:'License text could not be opened. Try again. Your photos and choices are unchanged.',licenseRetry:'Retry license text'});
   Object.assign(translations.ja,{optionalUnavailable:'このブラウザーでは任意の写真検索を利用できません。通常の比較、「残す」の選択、元画像の保存は使えます。',licenseLoading:'同梱ライセンスを開いています…',licenseFailed:'ライセンスを開けませんでした。再試行してください。写真と選択は変わりません。',licenseRetry:'ライセンスを再試行'});
   Object.assign(translations.en,{zipMode:'Save as',zipSingle:'One ZIP',zipBatches:'Smaller ZIPs, one at a time',zipBatchSize:'Maximum size per ZIP',zipChooseSize:'Choose a size',zipBudgetNote:'This limits each ZIP, not total browser memory. Choose a smaller size if saving fails.',zipPlan:'Review ZIP plan',zipSnapshot:'This plan uses the photos kept when you started it. Later Keep changes apply only to a new plan.',zipPlanLabel:'Planned selection',zipArchives:'ZIP files',zipPrepare:'Prepare this ZIP',zipReady:'ZIP ready. Download it, then check that your browser saved it.',zipRequested:'Download requested. Check the saved file before continuing. This page cannot confirm disk completion.',zipDownload:'Download this ZIP',zipDownloadAgain:'Download this ZIP again',zipDuplicateNote:'Downloading again may create another copy. It does not repeat earlier ZIPs.',zipNext:'Saved; next ZIP',zipFinish:'Saved; finish',zipClose:'End this plan',zipCloseTitle:'End this ZIP plan?',zipCloseMessage:'Check that the current download has finished first. Ending the plan releases its download link. Files already saved and your Keep choices remain.',zipPreviousDownload:'Check that your previous ZIP download has finished before continuing. Its old download link will be released.',zipCancelled:'Preparation stopped. Retry this same ZIP when ready. Earlier ZIPs are not repeated.',zipFailed:'Could not prepare this ZIP. Retry the current ZIP. If it fails again, note the diagnostic code. Your photos and choices are unchanged.',zipTooLarge:'This file cannot fit the chosen ZIP size:',zipTooLargeHelp:'Choose a larger size, adjust Keep, or switch to One ZIP within its limits. The original will not be split.',zipPlanInvalid:'Choose a size and at least one kept photo, then try again.',zipConfirmed:'You confirmed all ZIPs in this plan were saved. Check your downloads before closing this page.',zipPart:'ZIP',zipFiles:'photos',zipBytes:'bytes',helpZipBatches:"Choose a size for smaller ZIPs, then prepare and save one at a time. Check each saved file before continuing. Later Keep changes require a new plan."});
@@ -143,8 +143,8 @@
   Object.assign(translations.ja,{faceFind:'顔を探す・試験的機能',faceTitle:'顔の位置を拡大・試験的機能',faceNote:'AとBの写真だけが対象です。それぞれの写真で顔を選べます。',faceLoading:'顔を探す準備中',faceFinding:'顔の位置を検出中',faceReady:'各写真の下で顔を選ぶと拡大できます。',faceChoose:'番号は写真ごとに付きます。写真間で同じ人物を示すものではありません。',faceNone:'顔が見つかりませんでした。全体表示と手動の拡大は利用できます。',faceLabel:'顔',faceWhole:'全体を表示',faceChoices:'この写真の顔',faceCancelled:'顔の検索を中止しました。もう一度試せます。',faceFailed:'顔の検索を完了できませんでした。再試行するか、手動で拡大してください。',helpFaces:"「顔を探す」で見つけた位置を選ぶと拡大します。誤検出や見落としがあり、人物の識別や目の開閉は判定しません。"});
   Object.assign(translations.en,{imageRegionA:'Photo A: scroll enlarged image with arrow keys',imageRegionB:'Photo B: scroll enlarged image with arrow keys',imageRegionPreview:'Large photo: scroll enlarged image with arrow keys',helpImageKeyboard:"Tab into an enlarged image to pan with arrow keys; Tab out to browse photos again."});
   Object.assign(translations.ja,{imageRegionA:'写真A：矢印キーで拡大画像を移動',imageRegionB:'写真B：矢印キーで拡大画像を移動',imageRegionPreview:'拡大写真：矢印キーで画像を移動',helpImageKeyboard:"Tabで拡大画像に入ると矢印キーで画像内を移動できます。Tabで外へ出ると写真の切替に戻ります。"});
-  Object.assign(translations.en,{nextUnreviewed:'Next unreviewed group',reviewAndNext:'Mark reviewed and next',reviewLast:'Mark reviewed',reviewProgress:'groups reviewed',reviewComplete:'All groups reviewed',reviewStart:'Use Next to start reviewing one group at a time.',reviewHint:'You can mark a group reviewed with no photos kept. Next alone leaves its review state unchanged.',reviewChanged:'Group marked reviewed.',helpReview:"Next unreviewed group only moves. Mark reviewed and next records completion; Undo reverses it."});
-  Object.assign(translations.ja,{nextUnreviewed:'次の未確認グループへ',reviewAndNext:'確認済みにして次へ',reviewLast:'確認済みにする',reviewProgress:'グループ確認済み',reviewComplete:'すべてのグループを確認済み',reviewStart:'「次の未確認グループへ」で1組ずつ確認を始められます。',reviewHint:'「残す」が0枚でも確認済みにできます。「次へ」だけでは確認済みにしません。',reviewChanged:'グループを確認済みにしました。',helpReview:"「次の未確認グループへ」は移動だけ。「確認済みにして次へ」は確認を記録し、「元に戻す」で取り消せます。"});
+  Object.assign(translations.en,{nextUnreviewed:'Next unreviewed group',reviewAndNext:'Mark reviewed and next',reviewLast:'Mark reviewed',reviewProgress:'groups reviewed',reviewComplete:'All groups reviewed',reviewStart:'Use Next to start reviewing one group at a time.',reviewHint:'You can mark a group reviewed with no photos kept. Next alone leaves its review state unchanged.',reviewChanged:'Group marked reviewed.',helpReview:"Next unreviewed group only moves. Mark reviewed and next records completion. Undo reverses it. New photos stay out of reviewed groups, even if they match."});
+  Object.assign(translations.ja,{nextUnreviewed:'次の未確認グループへ',reviewAndNext:'確認済みにして次へ',reviewLast:'確認済みにする',reviewProgress:'グループ確認済み',reviewComplete:'すべてのグループを確認済み',reviewStart:'「次の未確認グループへ」で1組ずつ確認を始められます。',reviewHint:'「残す」が0枚でも確認済みにできます。「次へ」だけでは確認済みにしません。',reviewChanged:'グループを確認済みにしました。',helpReview:"「次の未確認グループへ」は移動だけ。「確認済みにして次へ」は確認を記録し、「元に戻す」で取り消せます。追加した写真は、同じ内容でも確認済みの組には入りません。"});
   Object.assign(translations.en,{groupThumbnailHint:'Each thumbnail represents a group, not a Keep choice.',helpGroupThumbnails:'Group thumbnails help you recognize each scene. They show the current technical candidate when available, otherwise the first available photo in that group. A representative is not automatically kept. Choosing the group filters Photos and Compare without changing Keep choices.'});
   Object.assign(translations.ja,{groupThumbnailHint:'各組の代表画像です。「残す」の選択とは別です。',helpGroupThumbnails:'グループの代表画像で場面を見分けられます。現在の技術候補があればその写真、なければ組の先頭の利用可能な写真を表示します。代表画像を自動で「残す」にはしません。グループを選ぶと写真一覧と比較が絞り込まれますが、「残す」の選択は変わりません。'});
   Object.assign(translations.en,{lead:'Compare photos and save your picks as originals.',otherImport:'Other ways to add photos',helpPicker:'On a phone, use the ⋯ next to Add photos, then Choose from files to pick a locally saved copy.',groupDetails:'Group details',groupView:'Show',analysisDone:'Analysis finished.',similarityTitle:'Find similar photos',similarityNote:'Experimental. Check the photos before applying a group; Keep choices stay unchanged.'});
@@ -640,7 +640,7 @@
   $('#groupFilter').addEventListener('change',event=>{state.groupFilter=event.target.value;render();});$('#organizeButton').addEventListener('click',organizeGroups);$('#sourceGroup').addEventListener('change',refreshGroupDialog);$('#closeGroupButton').addEventListener('click',()=>$('#groupDialog').close());
   for(const [id,type] of [['splitGroupButton','split'],['moveGroupButton','move'],['mergeGroupButton','merge'],['reviewGroupButton','review']])$('#'+id).addEventListener('click',()=>editGroup(type));
   $('#analyzeButton').addEventListener('click',()=>void analyzePhotos());$('#cancelAnalysisButton').addEventListener('click',()=>{stopAnalysis();state.analysisMessage='analysisCancelled';render();});
-  $('#regroupButton').addEventListener('click',async()=>{if(await AppConfirm.ask({title:translate('regroupTitle'),message:translate('regroupMessage'),confirmLabel:translate('analyze'),cancelLabel:translate('cancel')})){state.groupingRevision++;void analyzePhotos(true);}});
+  $('#regroupButton').addEventListener('click',async()=>{if(await AppConfirm.ask({title:translate('regroupTitle'),message:translate('regroupMessage'),confirmLabel:translate('analyze'),cancelLabel:translate('cancel')})){dismissMemoUndo();state.groupingRevision++;void analyzePhotos(true);}});
   $('#groupDialog').addEventListener('click',event=>{if(event.target!==event.currentTarget)return;const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.currentTarget.close();});
   function invalidateSimilarity(message='similarityChanged',{preserveScope=false}={}){
     const hadWork=!!state.similarity||state.similarityProposals.length>0;
@@ -800,14 +800,14 @@
     memoNoUnique:'すべて同じ内容のコピーと重複しているため、印を復元できません。メモは変更していません。',
     memoUseTitle:'一致した印を追加しますか？', memoUseNote:'今の「残す」と「確認済み」は外しません。グループの構成や作成済みのZIP保存セットも変わりません。',
     memoRemoveTitle:'保存した作業メモを削除しますか？', memoRemoveNote:'メモは元に戻せません。この画面の写真や選択はそのままです。',
-    memoDeleted:'メモを削除しました。', memoSaved:'メモに記録しました。', memoApplied:'一致した印を反映しました。',
+    memoDeleted:'メモを削除しました。', memoSaved:'メモに記録しました。', memoApplied:'メモを反映しました。', memoUndone:'メモの反映を取り消しました。',
     memoNoMarks:'追加できる印はありません。', memoChanged:'照合中に写真・選択・メモが変わりました。変更は加えていません。もう一度お試しください。',
     memoDenied:'このブラウザーではメモを保存・読み取りできません。空き容量やサイトの保存設定を確認してください。',
     memoReadError:'原本を読み取れませんでした。メモと選択は変更していません。端末にある元の写真でお試しください。',
     memoNoCrypto:'この環境では元の写真を照合できません。対応ブラウザーで、同じファイルまたはHTTPSの同じアドレスを開いてください。',
     memoLimit:'作業メモは写真10,000枚までです。', memoCancelled:'取り消しました。メモと選択は変更していません。',
     helpSession:'写真と選択は、再読み込み・終了・「最初から」で画面から消えます。「保存」→「作業メモ」で事前に記録した場合だけ、同じブラウザー・アドレスで原本を追加し直して印を戻せます。「最初から」ではメモは消えません。',
-    helpWorkMemo:'メモは自動保存されません。内容が一意に一致する写真の「残す」と、メンバー全員が一致するグループの「確認済み」だけを追加します。編集した写真・同じ内容のコピーは復元できません。画像・名前・グループ分け自体は保存しません。共有端末では終了後に「メモを削除」を。'
+    helpWorkMemo:'メモは自動保存されません。内容が一意に一致する写真の「残す」と、メンバー全員が一致するグループの「確認済み」だけを追加します。反映直後の「元に戻す」で、今回追加した印だけを取り消せます。編集した写真・同じ内容のコピーは復元できません。画像・名前・グループ分け自体は保存しません。共有端末では終了後に「メモを削除」を。'
   });
   Object.assign(translations.en,{
     memoResetKeeps:'The saved work memo stays. Current changes are not recorded automatically.', memoTitle:'Work memo', memoSave:'Record current choices', memoRestore:'Apply memo', memoDelete:'Delete memo',
@@ -819,14 +819,14 @@
     memoNoUnique:'Every photo has an identical copy. No marks could be restored, so the memo was not changed.',
     memoUseTitle:'Add the matching marks?', memoUseNote:'Existing Keep and Reviewed marks stay in place. This does not regroup photos or change an existing ZIP batch plan.',
     memoRemoveTitle:'Delete the saved work memo?', memoRemoveNote:'The memo cannot be recovered. Photos and choices on this page stay as they are.',
-    memoDeleted:'Memo deleted.', memoSaved:'Memo saved.', memoApplied:'Matching marks applied.', memoNoMarks:'No new marks to add.',
+    memoDeleted:'Memo deleted.', memoSaved:'Memo saved.', memoApplied:'Work memo applied.', memoUndone:'Memo changes undone.', memoNoMarks:'No new marks to add.',
     memoChanged:'Photos, choices or the memo changed during matching. Nothing was applied or saved. Try again.',
     memoDenied:'Cannot access or save the memo. Check the available space and browser storage settings.',
     memoReadError:'An original file could not be read. The memo and your choices are unchanged. Try the files saved on your device.',
     memoNoCrypto:'File matching is unavailable here. Use a supported browser and open this file or the same HTTPS address.',
     memoLimit:'Work memos support up to 10,000 photos.', memoCancelled:'Cancelled. The memo and choices are unchanged.',
     helpSession:'Reload, close, or Start over clears photos and choices from the page. Only a work memo recorded beforehand in Save can restore marks after you reopen the same originals at the same address in the same browser. Start over leaves the memo in place.',
-    helpWorkMemo:'Memos are never saved automatically. They add Keep marks for unique content matches and Reviewed marks for groups with exactly the same members. Edited files and identical copies cannot be matched. No photos, names or group layout are saved. Delete the memo when finished on a shared device.'
+    helpWorkMemo:'Memos are never saved automatically. They add Keep marks for unique content matches and Reviewed marks for groups with exactly the same members. Use Undo immediately after applying a memo to remove only the marks it added. Edited files and identical copies cannot be matched. No photos, names or group layout are saved. Delete the memo when finished on a shared device.'
   });
   const memoStorageKey='best-shot-picker.work-memo.v1';
   let memoRaw=null,memoStorageOK=true,memoJob=null,memoMessage='',memoReport=null,memoDone=0;
@@ -838,8 +838,8 @@
       ? `対象 ${r.total}枚（「残す」${r.kept}枚）・確認済み ${r.reviewed}組。重複で照合できない写真：${r.ambiguous}枚。`
       : `${r.total} photos (${r.kept} kept), ${r.reviewed} reviewed groups. Photos excluded from matching as identical copies: ${r.ambiguous}.`;
     return language==='ja'
-      ? `メモとの一致 ${r.matched}枚／見つからない ${r.missing}枚／重複で判別不可 ${r.ambiguous}枚。メモにない写真 ${r.extra}枚。反映対象：「残す」${r.keepIds.length}枚、確認済み ${r.reviewIds.length}組（一致しない組 ${r.skippedGroups}）。`
-      : `Memo photos: ${r.matched} matched, ${r.missing} missing, ${r.ambiguous} ambiguous. New photos: ${r.extra}. Matching marks: ${r.keepIds.length} Keep, ${r.reviewIds.length} Reviewed groups (${r.skippedGroups} groups skipped).`;
+      ? `メモとの一致 ${r.matched}枚／見つからない ${r.missing}枚／重複で判別不可 ${r.ambiguous}枚。メモにない写真 ${r.extra}枚。新しい印：「残す」${r.keepIds.length}枚、確認済み ${r.reviewIds.length}組（一致しない組 ${r.skippedGroups}）。`
+      : `Photos: ${r.matched} matched, ${r.missing} missing, ${r.ambiguous} ambiguous, ${r.extra} new. Groups skipped: ${r.skippedGroups}. New marks: ${r.keepIds.length} Keep, ${r.reviewIds.length} Reviewed.`;
   }
   function renderWorkMemo(){
     const saved=memoRaw!==null,busy=!!memoJob,blocked=busy||!!state.load||!!state.analysis||!ready().length||!memoStorageOK;
@@ -847,10 +847,16 @@
     $('#deleteMemoButton').disabled=busy||!saved;$('#cancelMemoButton').hidden=!busy;
     $('#memoAvailable').hidden=!saved;
     const status=!memoStorageOK?'memoDenied':busy?'memoChecking':memoMessage||(saved?'memoExists':'memoEmpty');
-    setTextIfChanged($('#memoStatus'),translate(status)+(busy?` ${memoDone} / ${memoJob.total}`:memoReport?' '+memoSummary(memoReport):''));
+    const details=busy?`${memoDone} / ${memoJob.total}`:memoSummary(memoReport);
+    setTextIfChanged($('#memoStatus'),status==='memoApplied'?details:[translate(status),details].filter(Boolean).join(' '));
+  }
+  function showWorkMemo(){
+    mobile.showPage('save',{scroll:false});
+    $('#workMemo').open=true;
   }
   $('#memoAvailable').addEventListener('click',()=>{
-    mobile.showPage('save',{scroll:false});$('#workMemo').open=true;const heading=$('#workMemo > summary');
+    showWorkMemo();
+    const heading=$('#workMemo > summary');
     heading.scrollIntoView({block:'center'});heading.focus({preventScroll:true});
   });
   window.addEventListener('storage',event=>{
@@ -861,6 +867,40 @@
   window.addEventListener('pagehide',()=>memoJob?.controller.abort());
   $('#cancelMemoButton').addEventListener('click',()=>memoJob?.controller.abort());
   const memoAsk=(title,message,button,danger=false)=>AppConfirm.ask({title:translate(title),message,confirmLabel:translate(button),cancelLabel:translate('cancel'),tone:danger?'danger':'default'});
+  function dismissMemoUndo(){
+    if($('#appToast').dataset.messageKey==='memoApplied')AppToast.dismiss();
+    if(memoMessage==='memoApplied'){memoMessage='';memoReport=null;}
+  }
+  function applyMemoPlan(plan){
+    // The plan contains only marks that were off when the user confirmed.
+    const reviews=new Set(plan.reviewIds);
+    function setMarks(value){
+      for(const id of plan.keepIds)byId(id).kept=value;
+      if(!reviews.size)return;
+      stopAnalysis();invalidateSimilarity();state.groupingRevision++;
+      state.groups=state.groups.map(g=>reviews.has(g.id)?{...g,reviewed:value}:g);
+    }
+    setMarks(true);
+    const {generation,inputRevision,groupingRevision}=state;
+    memoReport=plan;memoMessage='memoApplied';render();
+    showWorkMemo();
+    $('#workMemo').append($('#appToast'));
+    const restoreFocus=()=>{
+      const button=$('#restoreMemoButton');
+      const target=button.disabled?$('#workMemo > summary'):button;
+      target.focus({preventScroll:true});
+      return target;
+    };
+    showToast(translate('memoApplied'),{
+      messageKey:'memoApplied',actionLabel:translate('undo'),duration:7000,onRestoreFocus:restoreFocus,
+      onAction:()=>{
+        if(generation!==state.generation||inputRevision!==state.inputRevision||groupingRevision!==state.groupingRevision)return;
+        setMarks(false);
+        memoReport=null;memoMessage='memoUndone';render();
+        restoreFocus().scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});
+      }
+    });
+  }
   async function handleWorkMemo(action) {
     if(memoJob || ((state.load||state.analysis||!ready().length)&&action!=='delete'))return;
     readMemoStorage();memoMessage='';memoReport=null;
@@ -909,18 +949,12 @@
         memoRaw=value;memoMessage='memoSaved';memoReport=summary;
       }else{
         const plan=Core.planWorkMemo(memo,photos,groups);
-        const marks=new Set(plan.reviewIds);
-        if(!plan.keepIds.some(id=>!byId(id).kept)&&!groups.some(g=>marks.has(g.id)&&!g.reviewed)){
+        if(!plan.keepIds.length&&!plan.reviewIds.length){
           memoReport=plan;memoMessage='memoNoMarks';return;
         }
         if(!await memoAsk('memoUseTitle',memoSummary(plan)+' '+translate('memoUseNote'),'memoRestore'))return;
         checkChoices();checkStored();
-        for(const id of plan.keepIds)byId(id).kept=true;
-        if(groups.some(g=>marks.has(g.id)&&!g.reviewed)){
-          invalidateSimilarity();state.groupingRevision++;
-          state.groups=groups.map(g=>marks.has(g.id)?{...g,reviewed:true}:g);
-        }
-        AppToast.dismiss();memoReport=plan;memoMessage='memoApplied';render();
+        applyMemoPlan(plan);
       }
     }catch(e){
       if(memoJob!==job)return;
@@ -928,7 +962,8 @@
       memoMessage=e?.name==='AbortError'?'memoCancelled':allowed.includes(e?.message)?e.message:'memoReadError';
     }finally{
       if(memoJob===job){memoJob=null;renderWorkMemo();
-        if(document.activeElement===document.body && $('#workMemo').open)$('#workMemo > summary').focus({preventScroll:true});
+        if(memoMessage==='memoApplied'){$('#appToastAction').focus({preventScroll:true});revealToast();}
+        else if(document.activeElement===document.body && $('#workMemo').open)$('#workMemo > summary').focus({preventScroll:true});
       }
     }
   }
@@ -976,9 +1011,12 @@
   function addFiles(files){
     const picked=Array.from(files);
     const list=picked.filter(file=>file.size!==0);
-    if(list.length<picked.length)showToast(translate('emptyFile'),{messageKey:'emptyFile',duration:7000});
+    if(list.length<picked.length){
+      $('#toastHost').append($('#appToast'));
+      showToast(translate('emptyFile'),{messageKey:'emptyFile',duration:7000});
+    }
     if(!list.length)return;
-    invalidateFaces();invalidateSimilarity();state.inputRevision++;stopAnalysis();state.queue.push(...list);if(state.load){state.load.total+=list.length;updateLoadProgress();}else void runQueue();}
+    dismissMemoUndo();invalidateFaces();invalidateSimilarity();state.inputRevision++;stopAnalysis();state.queue.push(...list);if(state.load){state.load.total+=list.length;updateLoadProgress();}else void runQueue();}
   function activePhoto(){return byId(state.pair[state.active]);}
   function movePhoto(delta,preview=false){
     const index=compareView.pinned?1:state.active;
